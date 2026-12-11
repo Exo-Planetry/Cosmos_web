@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Send, Bot, User, Loader2 } from 'lucide-react';
+import { apiUrl } from '../lib/api';
 
 const INITIAL_MESSAGES = [
   { id: 1, role: 'assistant', text: 'Hello! I am the Cosmos AI Assistant. Ask me anything about exoplanets, stellar data, or astrobiology.' },
@@ -32,7 +33,7 @@ const AIAssistant = () => {
       // Basic NLP: Extract potential target name from input
       const targetSearch = input.replace(/analyze|tell me about|what is|search for/gi, '').trim();
       
-      const res = await fetch(`/api/targets/${encodeURIComponent(targetSearch)}`);
+      const res = await fetch(apiUrl(`/api/targets/${encodeURIComponent(targetSearch)}`));
       const data = await res.json();
       
       if (data.status === 'Success') {

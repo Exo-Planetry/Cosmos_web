@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Telescope, Loader2, ArrowRight } from 'lucide-react';
+import { apiUrl } from '../lib/api';
 
 const Auth = () => {
   const [isLogin, setIsLogin] = useState(true);
@@ -22,7 +23,7 @@ const Auth = () => {
       : { email, password, display_name: displayName, role: 'researcher' };
 
     try {
-      const res = await fetch(endpoint, {
+      const res = await fetch(apiUrl(endpoint), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)

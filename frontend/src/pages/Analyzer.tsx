@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Upload, Play, Loader2, CheckCircle, AlertCircle, Sparkles } from 'lucide-react';
 import PropertyEstimator from '../components/analysis/PropertyEstimator';
 import HabitabilityScore from '../components/analysis/HabitabilityScore';
+import { apiUrl } from '../lib/api';
 
 const DETECTION_METHODS = [
   'Transit',
@@ -62,7 +63,7 @@ const Analyzer = () => {
     }
 
     try {
-      const response = await fetch('/api/pipeline/run', {
+      const response = await fetch(apiUrl('/api/pipeline/run'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

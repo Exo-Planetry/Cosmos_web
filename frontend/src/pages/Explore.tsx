@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Filter, Search, Loader2 } from 'lucide-react';
+import { Search, Loader2 } from 'lucide-react';
+import { apiUrl } from '../lib/api';
 
 const Explore = () => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -14,7 +15,7 @@ const Explore = () => {
 
   useEffect(() => {
     // Fetch top 500 planets from NASA TAP archive
-    fetch('/api/planets/all?limit=500')
+    fetch(apiUrl('/api/planets/all?limit=500'))
       .then(res => res.json())
       .then(data => {
         if (data.status === 'Success') {
