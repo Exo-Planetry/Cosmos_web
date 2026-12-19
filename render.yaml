@@ -3,11 +3,13 @@ services:
     name: cosmos
     runtime: python
     buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port 10000
+    startCommand: sh -c "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-10000}"
     envVars:
+      - key: ENV
+        value: production
       - key: DATABASE_URL
         sync: false
       - key: COSMOS_SECRET
         sync: false
       - key: CORS_ORIGINS
-        value: '*'
+        sync: false

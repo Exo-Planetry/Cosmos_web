@@ -116,3 +116,31 @@ class ActiveLearningItem(Base):
     status: Mapped[str]=mapped_column(String(40), default='queued')
     payload_json: Mapped[str]=mapped_column(Text, default='{}')
     created_at: Mapped[datetime]=mapped_column(DateTime(timezone=True), default=now)
+
+
+class ExternalCache(Base):
+    __tablename__='external_cache'
+    cache_key: Mapped[str]=mapped_column(String(255), primary_key=True)
+    source: Mapped[str]=mapped_column(String(80), index=True)
+    payload_json: Mapped[str]=mapped_column(Text, default='{}')
+    fetched_at: Mapped[datetime]=mapped_column(DateTime(timezone=True), default=now)
+    expires_at: Mapped[datetime]=mapped_column(DateTime(timezone=True), index=True)
+
+
+class TessCandidate(Base):
+    __tablename__='tess_candidates'
+    id: Mapped[int]=mapped_column(Integer, primary_key=True, autoincrement=True)
+    toi: Mapped[str]=mapped_column(String(64), unique=True, index=True)
+    tid: Mapped[Optional[str]]=mapped_column(String(64), nullable=True, index=True)
+    pl_name: Mapped[Optional[str]]=mapped_column(String(180), nullable=True)
+    disposition: Mapped[Optional[str]]=mapped_column(String(32), nullable=True, index=True)
+    orbital_period_days: Mapped[Optional[float]]=mapped_column(Float, nullable=True)
+    radius_earth: Mapped[Optional[float]]=mapped_column(Float, nullable=True)
+    equilibrium_temp_k: Mapped[Optional[float]]=mapped_column(Float, nullable=True)
+    stellar_flux: Mapped[Optional[float]]=mapped_column(Float, nullable=True)
+    transit_depth_ppm: Mapped[Optional[float]]=mapped_column(Float, nullable=True)
+    stellar_teff_k: Mapped[Optional[float]]=mapped_column(Float, nullable=True)
+    esi_score: Mapped[Optional[float]]=mapped_column(Float, nullable=True, index=True)
+    hz_class: Mapped[Optional[str]]=mapped_column(String(64), nullable=True)
+    payload_json: Mapped[str]=mapped_column(Text, default='{}')
+    fetched_at: Mapped[datetime]=mapped_column(DateTime(timezone=True), default=now)

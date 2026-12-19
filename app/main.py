@@ -1,55 +1,71 @@
+import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from app.api.archive_routes import archive_router
 from app.api.routes import router
-from app.core.config import CORS_ORIGINS, APP_VERSION
+from app.api.space_routes import space_router
+from app.core.config import APP_VERSION, CORS_ORIGINS
 from app.db.database import init_db
 from app.db.seed import seed_reference
 
+logger = logging.getLogger(__name__)
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+
 @asynccontextmanager
-async def lifespan(app):
+async def lifespan(app: FastAPI):
     init_db()
-    try: 
-        seed_reference()
-    except Exception: 
-        pass
+    try:
+        seeded = seed_reference()
+        if seeded:
+            logger.info("Seeded %s reference exoplanets", seeded)
+    except Exception:
+        logger.exception("Reference seeding failed during startup")
     yield
 
+
 app = FastAPI(
-    title='COSMOS',
+    title="COSMOS",
     version=APP_VERSION,
-    description='Scientific exoplanet research platform',
+    description="Scientific exoplanet research platform",
     lifespan=lifespan,
-    docs_url='/docs',
-    redoc_url='/redoc'
+    docs_url="/docs",
+    redoc_url="/redoc",
 )
 
+allow_creds = "*" not in CORS_ORIGINS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=CORS_ORIGINS,
-    allow_credentials=True,
-    allow_methods=['GET','POST','PUT','DELETE'],
-    allow_headers=['*']
+    allow_credentials=allow_creds,
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["*"],
 )
 
 app.include_router(router)
+app.include_router(space_router)
+app.include_router(archive_router)
 
-# Serve the static built files from React
-frontend_dist = BASE_DIR / 'frontend' / 'dist'
+# Serve static built files from React frontend
+frontend_dist = (BASE_DIR / "frontend" / "dist").resolve()
 if frontend_dist.exists():
-    app.mount('/assets', StaticFiles(directory=str(frontend_dist / 'assets')), name='assets')
+    assets_dir = frontend_dist / "assets"
+    if assets_dir.exists():
+        app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="assets")
 
     @app.api_route("/{path_name:path}", methods=["GET"])
     async def catch_all(request: Request, path_name: str):
-        # Ignore API routes
-        if path_name.startswith("api/"):
-            return None
+        if path_name == "api" or path_name.startswith("api/"):
+            raise HTTPException(status_code=404, detail="API endpoint not found")
+        if path_name:
+            candidate = (frontend_dist / path_name).resolve()
+            if str(candidate).startswith(str(frontend_dist)) and candidate.is_file():
+                return FileResponse(candidate)
         index_file = frontend_dist / "index.html"
         if index_file.exists():
             return FileResponse(index_file)
-        return {"error": "Frontend not built. Run npm run build in frontend directory."}
+        raise HTTPException(status_code=404, detail="Frontend not built")

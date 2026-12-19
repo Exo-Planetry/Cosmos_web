@@ -2,9 +2,21 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/cosmos-icon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>COSMOS - Exoplanet Explorer</title>
+    <meta name="description" content="COSMOS — Scientific exoplanet exploration, multi-method transit & RV analysis, habitability assessment, and catalog research platform." />
+    <meta name="theme-color" content="#020817" />
+    <title>COSMOS — Exoplanet Explorer</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('cosmos_theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var useDark = saved ? saved === 'dark' : prefersDark !== false;
+          document.documentElement.classList.toggle('dark', useDark);
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
