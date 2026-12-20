@@ -4,19 +4,24 @@ import type { LucideIcon } from 'lucide-react';
 import { Activity, ArrowRight, Globe, Loader2, Sparkles, Star, Telescope } from 'lucide-react';
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { apiFetch } from '../lib/api';
+import ImageFallback from '../components/common/ImageFallback';
+import SourceBadge from '../components/common/SourceBadge';
 import type { AnalyticsSummary, ApodResponse } from '../types/api';
 
-const DISCOVERY_TIMELINE = [
-  { year: '2010', planets: 500 },
-  { year: '2012', planets: 860 },
-  { year: '2014', planets: 1850 },
-  { year: '2016', planets: 3400 },
-  { year: '2018', planets: 3900 },
-  { year: '2020', planets: 4300 },
-  { year: '2022', planets: 5200 },
-  { year: '2024', planets: 5750 },
-  { year: '2026', planets: 6000 },
-];
+interface TimelinePoint {
+  year: string;
+  planets: number;
+}
+
+interface CompletenessStats {
+  total_planets: number;
+  known_host_star: number;
+  known_radius_earth: number;
+  known_mass_earth: number;
+  known_orbital_period: number;
+  known_equilibrium_temp: number;
+  known_stellar_flux: number;
+}
 
 interface MetricCardProps {
   title: string;
@@ -53,8 +58,10 @@ const MetricCard = ({ title, value, icon: Icon, description, to }: MetricCardPro
 const Dashboard = () => {
   const [summary, setSummary] = useState<AnalyticsSummary | null>(null);
   const [apod, setApod] = useState<ApodResponse | null>(null);
-  const [timeline, setTimeline] = useState(DISCOVERY_TIMELINE);
-  const [timelineSource, setTimelineSource] = useState('Archive reference trend');
+  const [timeline, setTimeline] = useState<TimelinePoint[]>([]);
+  const [timelineSource, setTimelineSource] = useState('Local COSMOS DB');
+  const [dataFreshness, setDataFreshness] = useState<string>('cached');
+  const [completeness, setCompleteness] = useState<CompletenessStats | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -76,19 +83,29 @@ const Dashboard = () => {
       .then((res) => setApod(res))
       .catch(() => {});
 
-    apiFetch<{
-      source?: string;
-      discoveries_by_year?: Array<{ year: number; cumulative: number }>;
-    }>('/api/archive/stats', { signal: controller.signal })
+    apiFetch<{ data?: CompletenessStats }>('/api/v1/analytics/completeness', {
+      signal: controller.signal,
+    })
       .then((res) => {
-        if (res.discoveries_by_year && res.discoveries_by_year.length > 0) {
+        if (res.data) setCompleteness(res.data);
+      })
+      .catch(() => {});
+
+    apiFetch<{
+      data?: { by_year?: Array<{ year: number; count: number }> };
+    }>('/api/v1/analytics/discoveries', { signal: controller.signal })
+      .then((res) => {
+        const rows = res.data?.by_year || [];
+        if (rows.length > 0) {
+          let cum = 0;
           setTimeline(
-            res.discoveries_by_year.map((d) => ({
-              year: String(d.year),
-              planets: d.cumulative,
-            }))
+            rows.map((d) => {
+              cum += d.count;
+              return { year: String(d.year), planets: cum };
+            })
           );
-          if (res.source) setTimelineSource(res.source);
+          setTimelineSource('Local PSCompPars DB (exact)');
+          setDataFreshness('cached');
         }
       })
       .catch(() => {});
@@ -141,7 +158,7 @@ const Dashboard = () => {
             role="status"
             className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-700 dark:text-amber-300"
           >
-            {error} Showing reference discovery timeline.
+            {error}
           </div>
         )}
 
@@ -177,13 +194,17 @@ const Dashboard = () => {
 
         <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 rounded-xl border border-border bg-card p-4 md:p-6 shadow-sm flex flex-col">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="font-semibold text-lg">Cumulative Exoplanet Discoveries</h2>
+            <div className="flex items-center justify-between mb-6 gap-2 flex-wrap">
+              <div className="flex items-center gap-2">
+                <h2 className="font-semibold text-lg">Cumulative Exoplanet Discoveries</h2>
+                <SourceBadge status={dataFreshness} />
+              </div>
               <Link to="/archive" className="text-xs text-blue-600 dark:text-blue-400 hover:underline">
                 {timelineSource}
               </Link>
             </div>
             <div className="h-[300px] w-full">
+              {timeline.length > 0 ? (
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={timeline} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
                   <defs>
@@ -215,7 +236,36 @@ const Dashboard = () => {
                   />
                 </AreaChart>
               </ResponsiveContainer>
+              ) : (
+                <div className="h-full flex items-center justify-center text-sm text-muted-foreground">
+                  {isLoading ? 'Loading verified catalog timeline…' : 'Discovery timeline unavailable.'}
+                </div>
+              )}
             </div>
+            {completeness && completeness.total_planets > 0 && (
+              <div className="mt-4 pt-4 border-t border-border grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+                {[
+                  ['Radius', completeness.known_radius_earth],
+                  ['Mass', completeness.known_mass_earth],
+                  ['Period', completeness.known_orbital_period],
+                  ['Eq. Temp', completeness.known_equilibrium_temp],
+                  ['Stellar Flux', completeness.known_stellar_flux],
+                ].map(([label, cnt]) => {
+                  const pct = Math.round((Number(cnt) / completeness.total_planets) * 100);
+                  return (
+                    <div key={String(label)} className="space-y-1">
+                      <div className="flex justify-between text-muted-foreground">
+                        <span>{label}</span>
+                        <span className="font-medium text-foreground">{pct}%</span>
+                      </div>
+                      <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
+                        <div className="h-full bg-blue-500 rounded-full" style={{ width: `${pct}%` }} />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           <div className="rounded-xl border border-border bg-card p-6 shadow-sm flex flex-col">
@@ -270,7 +320,7 @@ const Dashboard = () => {
             to="/space"
             className="group relative block rounded-2xl border border-border overflow-hidden shadow-sm h-48 sm:h-56"
           >
-            <img
+            <ImageFallback
               src={apod.url}
               alt={apod.title}
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"

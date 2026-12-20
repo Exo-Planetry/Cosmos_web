@@ -1,0 +1,179 @@
+{
+  "active_learning_queue": {
+    "row_count": 0,
+    "column_count": 7,
+    "index_count": 1,
+    "fk_count": 0
+  },
+  "activity_logs": {
+    "row_count": 0,
+    "column_count": 5,
+    "index_count": 1,
+    "fk_count": 1
+  },
+  "alembic_version": {
+    "row_count": 1,
+    "column_count": 1,
+    "index_count": 0,
+    "fk_count": 0
+  },
+  "alerts": {
+    "row_count": 0,
+    "column_count": 7,
+    "index_count": 2,
+    "fk_count": 1
+  },
+  "analysis_runs": {
+    "row_count": 73,
+    "column_count": 8,
+    "index_count": 5,
+    "fk_count": 1
+  },
+  "atmospheric_spectra": {
+    "row_count": 1495,
+    "column_count": 15,
+    "index_count": 4,
+    "fk_count": 0
+  },
+  "comments": {
+    "row_count": 0,
+    "column_count": 5,
+    "index_count": 2,
+    "fk_count": 1
+  },
+  "data_quality_results": {
+    "row_count": 6,
+    "column_count": 10,
+    "index_count": 2,
+    "fk_count": 1
+  },
+  "data_sources": {
+    "row_count": 17,
+    "column_count": 15,
+    "index_count": 1,
+    "fk_count": 0
+  },
+  "dataset_versions": {
+    "row_count": 12,
+    "column_count": 12,
+    "index_count": 1,
+    "fk_count": 1
+  },
+  "detection_methods": {
+    "row_count": 6,
+    "column_count": 5,
+    "index_count": 0,
+    "fk_count": 0
+  },
+  "external_cache": {
+    "row_count": 0,
+    "column_count": 5,
+    "index_count": 2,
+    "fk_count": 0
+  },
+  "image_assets": {
+    "row_count": 3,
+    "column_count": 17,
+    "index_count": 3,
+    "fk_count": 0
+  },
+  "ingestion_runs": {
+    "row_count": 6,
+    "column_count": 19,
+    "index_count": 4,
+    "fk_count": 0
+  },
+  "ml_datasets": {
+    "row_count": 3,
+    "column_count": 13,
+    "index_count": 1,
+    "fk_count": 0
+  },
+  "model_runs": {
+    "row_count": 12,
+    "column_count": 6,
+    "index_count": 1,
+    "fk_count": 1
+  },
+  "model_versions": {
+    "row_count": 10,
+    "column_count": 13,
+    "index_count": 2,
+    "fk_count": 0
+  },
+  "molecular_evidence": {
+    "row_count": 6,
+    "column_count": 13,
+    "index_count": 3,
+    "fk_count": 0
+  },
+  "molecules": {
+    "row_count": 11,
+    "column_count": 7,
+    "index_count": 0,
+    "fk_count": 0
+  },
+  "object_aliases": {
+    "row_count": 42541,
+    "column_count": 7,
+    "index_count": 6,
+    "fk_count": 0
+  },
+  "observations": {
+    "row_count": 7,
+    "column_count": 8,
+    "index_count": 2,
+    "fk_count": 1
+  },
+  "planets": {
+    "row_count": 6505,
+    "column_count": 11,
+    "index_count": 4,
+    "fk_count": 0,
+    "completeness": {
+      "total": 6505,
+      "host_star": 6488,
+      "radius_earth": 6452,
+      "mass_earth": 6457,
+      "orbital_period_days": 6146,
+      "equilibrium_temp_k": 5939,
+      "stellar_flux": 5883
+    }
+  },
+  "saved_targets": {
+    "row_count": 0,
+    "column_count": 5,
+    "index_count": 2,
+    "fk_count": 2
+  },
+  "solar_system_bodies": {
+    "row_count": 25,
+    "column_count": 23,
+    "index_count": 3,
+    "fk_count": 0
+  },
+  "stars": {
+    "row_count": 5350,
+    "column_count": 18,
+    "index_count": 3,
+    "fk_count": 0
+  },
+  "tess_candidates": {
+    "row_count": 8183,
+    "column_count": 15,
+    "index_count": 5,
+    "fk_count": 0
+  },
+  "users": {
+    "row_count": 0,
+    "column_count": 10,
+    "index_count": 1,
+    "fk_count": 0
+  },
+  "workspaces": {
+    "row_count": 0,
+    "column_count": 4,
+    "index_count": 1,
+    "fk_count": 1
+  }
+}

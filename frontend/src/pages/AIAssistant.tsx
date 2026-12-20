@@ -1,8 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
-import { Bot, Loader2, Send, User } from 'lucide-react';
+import { Bot, Cpu, Loader2, Send, User } from 'lucide-react';
 import { ApiError, apiFetch } from '../lib/api';
 import { formatNum, toFiniteNumber } from '../lib/format';
+import SourceBadge from '../components/common/SourceBadge';
 import type { TargetLookupResponse } from '../types/api';
+
+interface RegistryModel {
+  model_name: string;
+  version: string;
+  kind: string;
+  architecture?: string | null;
+  dataset_version?: string | null;
+  approval_status: string;
+  evaluation_metrics: Record<string, unknown>;
+  scientific_limitations?: string | null;
+}
 
 interface ChatMessage {
   id: string;
@@ -34,8 +46,18 @@ const AIAssistant = () => {
   const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [models, setModels] = useState<RegistryModel[]>([]);
+  const [activeTab, setActiveTab] = useState<'assistant' | 'models'>('assistant');
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    apiFetch<{ data?: RegistryModel[] }>('/api/v1/ml/models', { signal: controller.signal })
+      .then((res) => setModels(res.data || []))
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -121,15 +143,82 @@ const AIAssistant = () => {
   return (
     <div className="flex-1 p-4 md:p-8 flex flex-col h-[calc(100dvh-4rem)] min-h-0">
       <div className="max-w-4xl mx-auto w-full flex-1 min-h-0 flex flex-col bg-card border border-border rounded-2xl overflow-hidden shadow-sm animate-in fade-in">
-        <header className="p-4 border-b border-border bg-muted/40 flex items-center gap-3 shrink-0">
-          <div className="p-2 bg-blue-500/15 text-blue-600 dark:text-blue-400 rounded-lg">
-            <Bot className="h-6 w-6" />
+        <header className="p-4 border-b border-border bg-muted/40 flex flex-wrap items-center justify-between gap-3 shrink-0">
+          <div className="flex items-center gap-3">
+            <div className="p-2 bg-blue-500/15 text-blue-600 dark:text-blue-400 rounded-lg">
+              <Bot className="h-6 w-6" />
+            </div>
+            <div>
+              <h1 className="font-semibold text-foreground">COSMOS AI &amp; Model Registry</h1>
+              <p className="text-xs text-muted-foreground">Live catalog lookup &amp; honest ML training status</p>
+            </div>
           </div>
-          <div>
-            <h1 className="font-semibold text-foreground">COSMOS Catalog Assistant</h1>
-            <p className="text-xs text-muted-foreground">Live NASA Exoplanet Archive lookup</p>
+          <div role="tablist" aria-label="AI workspace sections" className="flex rounded-lg border border-border bg-background p-0.5 text-xs">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'assistant'}
+              onClick={() => setActiveTab('assistant')}
+              className={`px-3 py-1.5 rounded-md font-medium transition-colors ${activeTab === 'assistant' ? 'bg-blue-600 text-white' : 'text-muted-foreground hover:text-foreground'}`}
+            >
+              Catalog Lookup
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'models'}
+              onClick={() => setActiveTab('models')}
+              className={`px-3 py-1.5 rounded-md font-medium inline-flex items-center gap-1.5 transition-colors ${activeTab === 'models' ? 'bg-blue-600 text-white' : 'text-muted-foreground hover:text-foreground'}`}
+            >
+              <Cpu className="h-3.5 w-3.5" />
+              Models ({models.length})
+            </button>
           </div>
         </header>
+
+        {activeTab === 'models' ? (
+          <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+            <p className="text-xs text-muted-foreground">
+              Only <strong>approved</strong> and <strong>validated</strong> baseline models serve live scoring. Deep learning architectures remain marked <strong>research</strong> until trained on labeled FITS/spectral datasets.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {models.map((m) => {
+                const roc = m.evaluation_metrics?.roc_auc;
+                const pr = m.evaluation_metrics?.pr_auc;
+                const f1 = m.evaluation_metrics?.f1;
+                const fitted = m.evaluation_metrics?.complete_cases_fitted;
+                return (
+                  <div key={`${m.model_name}-${m.version}`} className="rounded-xl border border-border bg-muted/20 p-4 space-y-2.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <h2 className="font-semibold text-sm text-foreground truncate">{m.model_name}</h2>
+                        <p className="text-xs text-muted-foreground">v{m.version} · {m.architecture || m.kind}</p>
+                      </div>
+                      <SourceBadge status={m.approval_status} />
+                    </div>
+                    {(roc !== undefined || pr !== undefined || f1 !== undefined || fitted !== undefined) && (
+                      <div className="flex flex-wrap gap-3 text-xs pt-1">
+                        {roc !== undefined && <span>ROC-AUC: <strong>{Number(roc).toFixed(4)}</strong></span>}
+                        {pr !== undefined && <span>PR-AUC: <strong>{Number(pr).toFixed(4)}</strong></span>}
+                        {f1 !== undefined && <span>F1: <strong>{Number(f1).toFixed(4)}</strong></span>}
+                        {fitted !== undefined && <span>Fitted: <strong>{String(fitted)}</strong></span>}
+                      </div>
+                    )}
+                    {m.scientific_limitations && (
+                      <p className="text-[11px] text-muted-foreground leading-relaxed">{m.scientific_limitations}</p>
+                    )}
+                  </div>
+                );
+              })}
+              {models.length === 0 && (
+                <p className="text-sm text-muted-foreground col-span-full py-8 text-center">
+                  No model registry records returned by the backend.
+                </p>
+              )}
+            </div>
+          </div>
+        ) : (
+        <>
 
         <div className="flex-1 overflow-y-auto p-4 space-y-5">
           {messages.map((msg) => (
@@ -210,6 +299,8 @@ const AIAssistant = () => {
             Catalog lookup mode — queries live NASA Exoplanet Archive records rather than a generative LLM.
           </p>
         </div>
+        </>
+        )}
       </div>
     </div>
   );

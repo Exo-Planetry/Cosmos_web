@@ -1,0 +1,2655 @@
+{
+  "generated_at_utc": "2026-12-20T08:52:07.982408+00:00",
+  "label": "after",
+  "dialect": "sqlite",
+  "engine_version": "3.42.0",
+  "alembic_revision": "a7d3e9f2c1b4",
+  "database_file_bytes": 64876544,
+  "database_file_mb": 61.87,
+  "sqlite_foreign_keys_pragma": 1,
+  "journal_mode": "wal",
+  "integrity_check": "ok",
+  "table_count": 28,
+  "view_count": 7,
+  "views": [
+    "v_atmospheric_coverage",
+    "v_catalog_completeness",
+    "v_data_freshness",
+    "v_exoplanet_catalog",
+    "v_molecular_evidence_summary",
+    "v_solar_system_summary",
+    "v_tess_disposition_summary"
+  ],
+  "orphan_checks": {
+    "saved_targets_missing_planet": 0,
+    "observations_missing_planet": 0
+  },
+  "tables": {
+    "active_learning_queue": {
+      "row_count": 0,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "target_name",
+          "type": "VARCHAR(180)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "uncertainty",
+          "type": "FLOAT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "priority",
+          "type": "FLOAT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "payload_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_active_learning_queue_target_name",
+          "columns": [
+            "target_name"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "activity_logs": {
+      "row_count": 0,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "action",
+          "type": "VARCHAR(120)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "detail",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "user_id"
+          ],
+          "referred_table": "users",
+          "referred_columns": [
+            "id"
+          ]
+        }
+      ],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_activity_logs_user_id",
+          "columns": [
+            "user_id"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "alembic_version": {
+      "row_count": 1,
+      "columns": [
+        {
+          "name": "version_num",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "version_num"
+      ],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": []
+    },
+    "alerts": {
+      "row_count": 0,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "target_name",
+          "type": "VARCHAR(180)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "alert_type",
+          "type": "VARCHAR(80)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "enabled",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "last_seen_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "user_id"
+          ],
+          "referred_table": "users",
+          "referred_columns": [
+            "id"
+          ]
+        }
+      ],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_alerts_target_name",
+          "columns": [
+            "target_name"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_alerts_user_id",
+          "columns": [
+            "user_id"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "analysis_runs": {
+      "row_count": 73,
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "target_name",
+          "type": "VARCHAR(180)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "score",
+          "type": "FLOAT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "VARCHAR(180)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "result_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "public_token",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "user_id"
+          ],
+          "referred_table": "users",
+          "referred_columns": [
+            "id"
+          ]
+        }
+      ],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_analysis_runs_created_at",
+          "columns": [
+            "created_at"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_analysis_runs_public_token",
+          "columns": [
+            "public_token"
+          ],
+          "unique": true
+        },
+        {
+          "name": "ix_analysis_runs_target_name",
+          "columns": [
+            "target_name"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_analysis_runs_user_created",
+          "columns": [
+            "user_id",
+            "created_at"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_analysis_runs_user_id",
+          "columns": [
+            "user_id"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "atmospheric_spectra": {
+      "row_count": 1495,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "spectrum_key",
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "planet_name",
+          "type": "VARCHAR(180)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "spec_type",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "authors",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "num_datapoints",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "instrument",
+          "type": "VARCHAR(180)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "facility",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "min_wavelength_um",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "max_wavelength_um",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "min_tranmid_bjd",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "max_tranmid_bjd",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "note",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "source",
+          "type": "VARCHAR(120)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "retrieved_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_atmospheric_spectra_planet_name",
+          "columns": [
+            "planet_name"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_atmospheric_spectra_spec_type",
+          "columns": [
+            "spec_type"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_atmospheric_spectra_spectrum_key",
+          "columns": [
+            "spectrum_key"
+          ],
+          "unique": true
+        },
+        {
+          "name": "ix_spectra_planet_type",
+          "columns": [
+            "planet_name",
+            "spec_type"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "comments": {
+      "row_count": 0,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "target_name",
+          "type": "VARCHAR(180)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "body",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "user_id"
+          ],
+          "referred_table": "users",
+          "referred_columns": [
+            "id"
+          ]
+        }
+      ],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_comments_target_name",
+          "columns": [
+            "target_name"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_comments_user_id",
+          "columns": [
+            "user_id"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "data_quality_results": {
+      "row_count": 6,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "run_id",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "dataset_name",
+          "type": "VARCHAR(120)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "passed",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "rows_total",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "rows_valid",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "rows_quarantined",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "rows_flagged",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "details_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "run_id"
+          ],
+          "referred_table": "ingestion_runs",
+          "referred_columns": [
+            "run_id"
+          ]
+        }
+      ],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_data_quality_results_dataset_name",
+          "columns": [
+            "dataset_name"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_data_quality_results_run_id",
+          "columns": [
+            "run_id"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "data_sources": {
+      "row_count": 17,
+      "columns": [
+        {
+          "name": "source_id",
+          "type": "VARCHAR(80)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "provider",
+          "type": "VARCHAR(180)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "module",
+          "type": "VARCHAR(60)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "source_type",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "endpoint",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "local_snapshot",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "refresh_hours",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "storage_strategy",
+          "type": "VARCHAR(80)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "license",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "attribution",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "last_status",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "last_checksum",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "dataset_version",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "last_refreshed_at",
+          "type": "DATETIME",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "metadata_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "source_id"
+      ],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_data_sources_module",
+          "columns": [
+            "module"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "dataset_versions": {
+      "row_count": 12,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "source_id",
+          "type": "VARCHAR(80)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "dataset_name",
+          "type": "VARCHAR(180)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "version",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "storage_uri",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "file_format",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "checksum_sha256",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "size_bytes",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "row_count",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "schema_version",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "validation_status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "retrieved_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "source_id"
+          ],
+          "referred_table": "data_sources",
+          "referred_columns": [
+            "source_id"
+          ]
+        }
+      ],
+      "unique_constraints": [
+        [
+          "source_id",
+          "version"
+        ]
+      ],
+      "indexes": [
+        {
+          "name": "ix_dataset_versions_source_id",
+          "columns": [
+            "source_id"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "detection_methods": {
+      "row_count": 6,
+      "columns": [
+        {
+          "name": "method_key",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "method_name",
+          "type": "VARCHAR(120)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "required_inputs_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "is_supported",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "method_key"
+      ],
+      "foreign_keys": [],
+      "unique_constraints": [
+        [
+          "method_name"
+        ]
+      ],
+      "indexes": []
+    },
+    "external_cache": {
+      "row_count": 0,
+      "columns": [
+        {
+          "name": "cache_key",
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "source",
+          "type": "VARCHAR(80)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "payload_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "fetched_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "expires_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "cache_key"
+      ],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_external_cache_expires_at",
+          "columns": [
+            "expires_at"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_external_cache_source",
+          "columns": [
+            "source"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "image_assets": {
+      "row_count": 3,
+      "columns": [
+        {
+          "name": "asset_id",
+          "type": "VARCHAR(120)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "object_name",
+          "type": "VARCHAR(180)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "object_type",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "provider",
+          "type": "VARCHAR(120)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "source_page_url",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "original_image_url",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "thumbnail_url",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "local_path",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "mime_type",
+          "type": "VARCHAR(80)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "credit",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "license",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "image_type",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "is_artist_concept",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "retrieved_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "checksum",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "asset_id"
+      ],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_image_assets_image_type",
+          "columns": [
+            "image_type"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_image_assets_object_name",
+          "columns": [
+            "object_name"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_image_assets_object_type",
+          "columns": [
+            "object_type"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "ingestion_runs": {
+      "row_count": 6,
+      "columns": [
+        {
+          "name": "run_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "pipeline_name",
+          "type": "VARCHAR(120)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "source_id",
+          "type": "VARCHAR(80)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "started_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "finished_at",
+          "type": "DATETIME",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "duration_seconds",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "records_extracted",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "records_validated",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "records_rejected",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "records_inserted",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "records_updated",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "records_unchanged",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "bytes_downloaded",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "cache_hits",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "cache_misses",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "retry_count",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "dataset_version",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "error_summary",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "run_id"
+      ],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_ingestion_runs_pipeline_name",
+          "columns": [
+            "pipeline_name"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_ingestion_runs_source_id",
+          "columns": [
+            "source_id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_ingestion_runs_started_at",
+          "columns": [
+            "started_at"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_ingestion_runs_status",
+          "columns": [
+            "status"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "ml_datasets": {
+      "row_count": 3,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "dataset_name",
+          "type": "VARCHAR(120)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "dataset_version",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "scientific_task",
+          "type": "VARCHAR(120)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "storage_uri",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "feature_schema_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "target_definition",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "split_strategy_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "training_count",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "validation_count",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "test_count",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "checksum_sha256",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "unique_constraints": [
+        [
+          "dataset_name",
+          "dataset_version"
+        ]
+      ],
+      "indexes": [
+        {
+          "name": "ix_ml_datasets_dataset_name",
+          "columns": [
+            "dataset_name"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "model_runs": {
+      "row_count": 12,
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "analysis_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "model_name",
+          "type": "VARCHAR(120)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "model_version",
+          "type": "VARCHAR(80)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "metrics_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "analysis_id"
+          ],
+          "referred_table": "analysis_runs",
+          "referred_columns": [
+            "id"
+          ]
+        }
+      ],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_model_runs_analysis_id",
+          "columns": [
+            "analysis_id"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "model_versions": {
+      "row_count": 10,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "model_name",
+          "type": "VARCHAR(120)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "version",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "kind",
+          "type": "VARCHAR(80)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "architecture",
+          "type": "VARCHAR(120)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "dataset_version_label",
+          "type": "VARCHAR(120)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "artifact_uri",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "artifact_checksum",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "evaluation_metrics_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "scientific_limitations",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "approval_status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "trained_at",
+          "type": "DATETIME",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "unique_constraints": [
+        [
+          "model_name",
+          "version"
+        ]
+      ],
+      "indexes": [
+        {
+          "name": "ix_model_versions_approval_status",
+          "columns": [
+            "approval_status"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_model_versions_model_name",
+          "columns": [
+            "model_name"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "molecular_evidence": {
+      "row_count": 6,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "planet_name",
+          "type": "VARCHAR(180)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "molecule",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "evidence_status",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "abundance",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "abundance_unit",
+          "type": "VARCHAR(40)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "uncertainty",
+          "type": "VARCHAR(80)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "instrument",
+          "type": "VARCHAR(180)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "publication_doi",
+          "type": "VARCHAR(180)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "source_url",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "interpretation",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "abiotic_alternatives",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "retrieved_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "unique_constraints": [
+        [
+          "planet_name",
+          "molecule",
+          "instrument"
+        ]
+      ],
+      "indexes": [
+        {
+          "name": "ix_molecular_evidence_evidence_status",
+          "columns": [
+            "evidence_status"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_molecular_evidence_molecule",
+          "columns": [
+            "molecule"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_molecular_evidence_planet_name",
+          "columns": [
+            "planet_name"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "molecules": {
+      "row_count": 11,
+      "columns": [
+        {
+          "name": "chemical_formula",
+          "type": "VARCHAR(24)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "molecule_name",
+          "type": "VARCHAR(120)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "molecular_mass_u",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "scientific_relevance",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "abiotic_context",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "diagnostic_bands_um",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "chemical_formula"
+      ],
+      "foreign_keys": [],
+      "unique_constraints": [
+        [
+          "molecule_name"
+        ]
+      ],
+      "indexes": []
+    },
+    "object_aliases": {
+      "row_count": 42541,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "canonical_name",
+          "type": "VARCHAR(180)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "canonical_key",
+          "type": "VARCHAR(180)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "entity_type",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "id_system",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "external_id",
+          "type": "VARCHAR(180)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "source",
+          "type": "VARCHAR(80)",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "unique_constraints": [
+        [
+          "entity_type",
+          "id_system",
+          "external_id"
+        ]
+      ],
+      "indexes": [
+        {
+          "name": "ix_object_aliases_canon_sys",
+          "columns": [
+            "canonical_name",
+            "id_system"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_object_aliases_canonical_key",
+          "columns": [
+            "canonical_key"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_object_aliases_canonical_name",
+          "columns": [
+            "canonical_name"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_object_aliases_entity_type",
+          "columns": [
+            "entity_type"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_object_aliases_external_id",
+          "columns": [
+            "external_id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_object_aliases_id_system",
+          "columns": [
+            "id_system"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "observations": {
+      "row_count": 7,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "planet_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "target_name",
+          "type": "VARCHAR(180)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "source",
+          "type": "VARCHAR(120)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "observation_type",
+          "type": "VARCHAR(80)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(80)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "metadata_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "planet_id"
+          ],
+          "referred_table": "planets",
+          "referred_columns": [
+            "id"
+          ]
+        }
+      ],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_observations_planet_id",
+          "columns": [
+            "planet_id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_observations_target_name",
+          "columns": [
+            "target_name"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "planets": {
+      "row_count": 6505,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(180)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "host_star",
+          "type": "VARCHAR(180)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "radius_earth",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "mass_earth",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "orbital_period_days",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "equilibrium_temp_k",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "stellar_flux",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "source",
+          "type": "VARCHAR(120)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "payload_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_planets_eqt_flux",
+          "columns": [
+            "equilibrium_temp_k",
+            "stellar_flux"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_planets_host_star",
+          "columns": [
+            "host_star"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_planets_name",
+          "columns": [
+            "name"
+          ],
+          "unique": true
+        },
+        {
+          "name": "ix_planets_radius_period",
+          "columns": [
+            "radius_earth",
+            "orbital_period_days"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "saved_targets": {
+      "row_count": 0,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "planet_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "target_name",
+          "type": "VARCHAR(180)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "user_id"
+          ],
+          "referred_table": "users",
+          "referred_columns": [
+            "id"
+          ]
+        },
+        {
+          "columns": [
+            "planet_id"
+          ],
+          "referred_table": "planets",
+          "referred_columns": [
+            "id"
+          ]
+        }
+      ],
+      "unique_constraints": [
+        [
+          "user_id",
+          "target_name"
+        ]
+      ],
+      "indexes": [
+        {
+          "name": "ix_saved_targets_target_name",
+          "columns": [
+            "target_name"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_saved_targets_user_id",
+          "columns": [
+            "user_id"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "solar_system_bodies": {
+      "row_count": 25,
+      "columns": [
+        {
+          "name": "body_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(120)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "body_type",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "parent_body_id",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "jpl_horizons_id",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "mass_earth",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "radius_earth",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "mean_radius_km",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "density_g_cm3",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "surface_gravity_m_s2",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "escape_velocity_km_s",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "semi_major_axis_au",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "orbital_period_days",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "eccentricity",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "sidereal_rotation_hours",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "solar_day_hours",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "mean_temperature_k",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "known_moons_snapshot",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "atmosphere_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "composition",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "reference_url",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "snapshot_date",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "source",
+          "type": "VARCHAR(180)",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "body_id"
+      ],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_solar_system_bodies_body_type",
+          "columns": [
+            "body_type"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_solar_system_bodies_name",
+          "columns": [
+            "name"
+          ],
+          "unique": true
+        },
+        {
+          "name": "ix_solar_system_bodies_parent_body_id",
+          "columns": [
+            "parent_body_id"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "stars": {
+      "row_count": 5350,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "hostname",
+          "type": "VARCHAR(180)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "sy_name",
+          "type": "VARCHAR(180)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "sy_snum",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "sy_pnum",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "spectral_type",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "st_teff_k",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "st_rad_solar",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "st_mass_solar",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "st_met_dex",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "st_logg",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "st_lum_solar",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "sy_dist_pc",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "ra_deg",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "dec_deg",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "source",
+          "type": "VARCHAR(120)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "payload_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_stars_hostname",
+          "columns": [
+            "hostname"
+          ],
+          "unique": true
+        },
+        {
+          "name": "ix_stars_sy_dist_pc",
+          "columns": [
+            "sy_dist_pc"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_stars_sy_pnum",
+          "columns": [
+            "sy_pnum"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "tess_candidates": {
+      "row_count": 8183,
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "toi",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "tid",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "pl_name",
+          "type": "VARCHAR(180)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "disposition",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "orbital_period_days",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "radius_earth",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "equilibrium_temp_k",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "stellar_flux",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "transit_depth_ppm",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "stellar_teff_k",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "esi_score",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "hz_class",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "payload_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "fetched_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_tess_candidates_disposition",
+          "columns": [
+            "disposition"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_tess_candidates_esi_score",
+          "columns": [
+            "esi_score"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_tess_candidates_tid",
+          "columns": [
+            "tid"
+          ],
+          "unique": false
+        },
+        {
+          "name": "ix_tess_candidates_toi",
+          "columns": [
+            "toi"
+          ],
+          "unique": true
+        },
+        {
+          "name": "ix_tess_disp_esi",
+          "columns": [
+            "disposition",
+            "esi_score"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "users": {
+      "row_count": 0,
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "password_hash",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "display_name",
+          "type": "VARCHAR(120)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "role",
+          "type": "VARCHAR(30)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "is_verified",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "verification_token",
+          "type": "VARCHAR(128)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "reset_token",
+          "type": "VARCHAR(128)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "totp_secret",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_users_email",
+          "columns": [
+            "email"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    "workspaces": {
+      "row_count": 0,
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "owner_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(160)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "owner_id"
+          ],
+          "referred_table": "users",
+          "referred_columns": [
+            "id"
+          ]
+        }
+      ],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_workspaces_owner_id",
+          "columns": [
+            "owner_id"
+          ],
+          "unique": false
+        }
+      ]
+    }
+  }
+}

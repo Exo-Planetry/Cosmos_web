@@ -1,0 +1,382 @@
+{
+  "generated_at_utc": "2026-12-20T08:45:42.767221+00:00",
+  "modules": {
+    "exoplanets": {
+      "total_records": 6488,
+      "unique_planets": 6488,
+      "unique_hosts": 4877,
+      "completeness_pct": 87.66,
+      "discovery_methods": {
+        "Transit": 4803,
+        "Radial Velocity": 1207,
+        "Microlensing": 296,
+        "Imaging": 99,
+        "Transit Timing Variations": 29,
+        "Eclipse Timing Variations": 17,
+        "Astrometry": 17,
+        "Orbital Brightness Modulation": 9,
+        "Pulsar Timing": 8,
+        "Pulsation Timing Variations": 2,
+        "Disk Kinematics": 1
+      },
+      "discoveries_by_year": {
+        "1992": 2,
+        "1994": 1,
+        "1995": 1,
+        "1996": 6,
+        "1997": 1,
+        "1998": 6,
+        "1999": 13,
+        "2000": 16,
+        "2001": 12,
+        "2002": 29,
+        "2003": 22,
+        "2004": 27,
+        "2005": 36,
+        "2006": 32,
+        "2007": 52,
+        "2008": 62,
+        "2009": 87,
+        "2010": 93,
+        "2011": 141,
+        "2012": 144,
+        "2013": 128,
+        "2014": 872,
+        "2015": 155,
+        "2016": 1503,
+        "2017": 152,
+        "2018": 308,
+        "2019": 194,
+        "2020": 234,
+        "2021": 564,
+        "2022": 367,
+        "2023": 323,
+        "2024": 260,
+        "2025": 246,
+        "2026": 399
+      },
+      "hz_class_counts": {
+        "Too Hot": 5277,
+        "Unknown": 544,
+        "Too Cold": 378,
+        "Conservative HZ": 190,
+        "Optimistic HZ": 96,
+        "Marginal (Est.)": 2,
+        "Temperate (Est.)": 1
+      },
+      "mass_provenance_counts": {
+        "M-R relationship": 3037,
+        "true_mass": 2509,
+        "minimum_mass_msini": 942
+      },
+      "system_multiplicity": {
+        "1": 3792,
+        "2": 1450,
+        "3": 675,
+        "4": 332,
+        "5": 145,
+        "6": 72,
+        "7": 14,
+        "8": 8
+      },
+      "distributions": {
+        "pl_rade": {
+          "count": 6438,
+          "missing": 50,
+          "mean": 5.8691,
+          "median": 2.87,
+          "std": 5.4077,
+          "min": 0.3098,
+          "p25": 1.86,
+          "p75": 11.9332,
+          "max": 87.2059
+        },
+        "pl_bmasse": {
+          "count": 6457,
+          "missing": 31,
+          "mean": 408.1587,
+          "median": 9.38,
+          "std": 1149.6463,
+          "min": 0.02,
+          "p25": 4.35,
+          "p75": 193.8753,
+          "max": 9534.8522
+        },
+        "pl_orbper": {
+          "count": 6130,
+          "missing": 358,
+          "mean": 69845.7845,
+          "median": 10.6658,
+          "std": 5136876.3197,
+          "min": 0.0907,
+          "p25": 4.2941,
+          "p75": 38.4534,
+          "max": 402000000.0
+        },
+        "pl_eqt": {
+          "count": 5939,
+          "missing": 549,
+          "mean": 836.5455,
+          "median": 757.0,
+          "std": 496.3925,
+          "min": 1.48,
+          "p25": 486.0,
+          "p75": 1095.0,
+          "max": 7777.78
+        },
+        "pl_insol": {
+          "count": 5883,
+          "missing": 605,
+          "mean": 527.4181,
+          "median": 66.66,
+          "std": 9828.6051,
+          "min": 0.0,
+          "p25": 10.0397,
+          "p75": 282.4095,
+          "max": 636352.1258
+        },
+        "density_g_cm3": {
+          "count": 6414,
+          "missing": 74,
+          "mean": 12.8206,
+          "median": 2.572,
+          "std": 255.6711,
+          "min": 0.0303,
+          "p25": 1.3229,
+          "p75": 4.628,
+          "max": 13879.5496
+        },
+        "esi_score": {
+          "count": 5905,
+          "missing": 583,
+          "mean": 0.3799,
+          "median": 0.373,
+          "std": 0.1658,
+          "min": 0.001,
+          "p25": 0.269,
+          "p75": 0.474,
+          "max": 0.985
+        },
+        "sy_dist": {
+          "count": 6460,
+          "missing": 28,
+          "mean": 703.9144,
+          "median": 347.8835,
+          "std": 1231.2678,
+          "min": 1.3012,
+          "p25": 99.0642,
+          "p75": 814.503,
+          "max": 8500.0
+        }
+      }
+    },
+    "stellar_hosts": {
+      "unique_hosts": 5350,
+      "distributions": {
+        "st_teff": {
+          "count": 4810,
+          "missing": 540,
+          "mean": 5342.4934,
+          "median": 5550.5,
+          "std": 1529.2541,
+          "min": 415.0,
+          "p25": 4823.0,
+          "p75": 5941.0,
+          "max": 57000.0
+        },
+        "st_rad": {
+          "count": 4716,
+          "missing": 634,
+          "mean": 1.529,
+          "median": 0.95,
+          "std": 3.9191,
+          "min": 0.0115,
+          "p25": 0.7556,
+          "p75": 1.258,
+          "max": 88.475
+        },
+        "st_mass": {
+          "count": 5116,
+          "missing": 234,
+          "mean": 0.916,
+          "median": 0.934,
+          "std": 0.5151,
+          "min": 0.0094,
+          "p25": 0.72,
+          "p75": 1.082,
+          "max": 23.56
+        },
+        "st_met": {
+          "count": 4260,
+          "missing": 1090,
+          "mean": -0.0131,
+          "median": 0.0,
+          "std": 0.227,
+          "min": -1.46,
+          "p25": -0.14,
+          "p75": 0.14,
+          "max": 0.69
+        },
+        "st_logg": {
+          "count": 4682,
+          "missing": 668,
+          "mean": 4.3708,
+          "median": 4.457,
+          "std": 0.4706,
+          "min": 0.541,
+          "p25": 4.275,
+          "p75": 4.579,
+          "max": 8.07
+        },
+        "sy_dist": {
+          "count": 5015,
+          "missing": 335,
+          "mean": 761.4436,
+          "median": 344.901,
+          "std": 1349.2269,
+          "min": 1.3012,
+          "p25": 107.0865,
+          "p75": 821.4375,
+          "max": 8600.0
+        }
+      }
+    },
+    "detection": {
+      "tess_toi": {
+        "total": 8183,
+        "dispositions": {
+          "PC": 4787,
+          "FP": 1354,
+          "CP": 828,
+          "KP": 609,
+          "APC": 497,
+          "FA": 98,
+          "nan": 10
+        }
+      },
+      "kepler_koi": {
+        "total": 9564,
+        "unique_kepid": 8214,
+        "dispositions": {
+          "FALSE POSITIVE": 4839,
+          "CONFIRMED": 2748,
+          "CANDIDATE": 1977
+        }
+      }
+    },
+    "habitability_hwc": {
+      "total": 5599,
+      "p_habitable_proxy_counts": {
+        "0": 5529,
+        "2": 41,
+        "1": 29
+      },
+      "p_type_counts": {
+        "Jovian": 1706,
+        "Neptunian": 1401,
+        "Superterran": 1347,
+        "Terran": 1060,
+        "Subterran": 69,
+        "Miniterran": 9,
+        "nan": 7
+      },
+      "p_esi_summary": {
+        "count": 5358,
+        "missing": 241,
+        "mean": 0.2571,
+        "median": 0.2681,
+        "std": 0.1316,
+        "min": 0.0239,
+        "p25": 0.1862,
+        "p75": 0.3013,
+        "max": 0.9684
+      },
+      "note": "P_HABITABLE=1/2 denotes PHL physical suitability proxy categories, not confirmed life."
+    },
+    "biosignatures": {
+      "spectra": {
+        "total_unique_spectra": 1495,
+        "unique_planets": 293,
+        "by_type": {
+          "Transmission": 870,
+          "Eclipse": 549,
+          "Direct Imaging": 76
+        },
+        "top_instruments": {
+          "Infrared Array Camera (IRAC)": 520,
+          "Wide Field Camera 3": 238,
+          "Near Infrared Spectrograph (NIRSpec) - G395H": 66,
+          "Near Infrared Spectrograph (NIRSpec)": 59,
+          "Space Telescope Imaging Spectrograph": 55,
+          "Near Infrared Imager and Slitless Spectrograph (NIRISS)": 46,
+          "Kepler CCD Array": 43,
+          "Near Infrared Camera (NIRCam)": 36,
+          "Mid-Infrared Instrument (MIRI)": 32,
+          "OSIRIS": 29
+        },
+        "wavelength_min_um": {
+          "count": 1495,
+          "missing": 0,
+          "mean": 2.5153,
+          "median": 2.2,
+          "std": 2.337,
+          "min": 0.1206,
+          "p25": 0.763,
+          "p75": 3.6,
+          "max": 24.0
+        },
+        "wavelength_max_um": {
+          "count": 1495,
+          "missing": 0,
+          "mean": 3.5098,
+          "median": 3.6,
+          "std": 3.1511,
+          "min": 0.1206,
+          "p25": 1.215,
+          "p75": 4.5,
+          "max": 25.5
+        }
+      },
+      "jwst_observations": {
+        "total": 744,
+        "by_event": {
+          "Transit": 525,
+          "Eclipse": 181,
+          "PhaseC": 38
+        },
+        "by_status": {
+          "Archived": 591,
+          "Flight Ready": 51,
+          "Implementation": 43,
+          "Skipped": 29,
+          "Withdrawn": 14,
+          "Failed - Archived": 9,
+          "On Hold (Inactive)": 3,
+          "Scheduled": 2,
+          "Executed": 1,
+          "Failed": 1
+        }
+      }
+    },
+    "solar_system": {
+      "total_bodies": 25,
+      "by_type": {
+        "moon": 13,
+        "planet": 8,
+        "dwarf_planet": 3,
+        "star": 1
+      },
+      "total_known_moons_snapshot_sum": 294
+    }
+  },
+  "figures": [
+    "reports/eda/figures/discovery_trends.png",
+    "reports/eda/figures/radius_period_distribution.png",
+    "reports/eda/figures/atmospheric_spectra_coverage.png"
+  ],
+  "scientific_caveats": [
+    "Observational selection bias strongly favors short-period, large-radius planets (Transit/Kepler/TESS) and massive close-in planets (Radial Velocity).",
+    "Correlation between planetary/stellar features does not imply causation.",
+    "Habitability classifications reflect physical suitability under stated Kopparapu/PHL assumptions, not the probability of extraterrestrial life."
+  ]
+}

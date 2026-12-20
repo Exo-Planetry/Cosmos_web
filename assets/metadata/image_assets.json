@@ -1,0 +1,50 @@
+[
+  {
+    "asset_id": "nasa_trappist1_concept",
+    "object_name": "TRAPPIST-1",
+    "object_type": "exoplanet_system",
+    "title": "TRAPPIST-1 System Artist Concept",
+    "description": "NASA/JPL-Caltech artist concept depicting the seven Earth-sized TRAPPIST-1 exoplanets.",
+    "provider": "NASA JPL-Caltech",
+    "source_page_url": "https://images.nasa.gov/details/PIA22098",
+    "original_image_url": "https://images-assets.nasa.gov/image/PIA22098/PIA22098~orig.jpg",
+    "thumbnail_url": "https://images-assets.nasa.gov/image/PIA22098/PIA22098~thumb.jpg",
+    "mime_type": "image/jpeg",
+    "credit": "NASA/JPL-Caltech",
+    "license": "NASA Media Usage Guidelines (public domain)",
+    "image_type": "artist_concept",
+    "is_artist_concept": true
+  },
+  {
+    "asset_id": "nasa_jwst_wasp39b_spectrum",
+    "object_name": "WASP-39 b",
+    "object_type": "exoplanet",
+    "title": "WASP-39 b Transmission Spectrum (JWST NIRSpec)",
+    "description": "Scientific visualization of actual JWST NIRSpec transmission spectrum showing CO2 absorption at 4.3 um.",
+    "provider": "NASA / ESA / CSA / STScI",
+    "source_page_url": "https://esawebb.org/images/weic2212a/",
+    "original_image_url": null,
+    "thumbnail_url": null,
+    "mime_type": "image/webp",
+    "credit": "NASA, ESA, CSA, and L. Hustak (STScI)",
+    "license": "ESA/Webb CC BY 4.0",
+    "image_type": "scientific_visualization",
+    "is_artist_concept": false
+  },
+  {
+    "asset_id": "nasa_earth_blue_marble",
+    "object_name": "Earth",
+    "object_type": "planet",
+    "title": "Earth Blue Marble Observation",
+    "description": "Composite satellite observation of Earth from NASA Visible Earth.",
+    "provider": "NASA Visible Earth / GSFC",
+    "source_page_url": "https://visibleearth.nasa.gov/",
+    "original_image_url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001435/GSFC_20171208_Archive_e001435~medium.jpg",
+    "thumbnail_url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001435/GSFC_20171208_Archive_e001435~thumb.jpg",
+    "mime_type": "image/jpeg",
+    "credit": "NASA/GSFC",
+    "license": "NASA Media Usage Guidelines (public domain)",
+    "image_type": "processed_observation",
+    "is_artist_concept": false
+  }
+]

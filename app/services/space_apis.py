@@ -121,23 +121,48 @@ def _enrich_exoplanet_row(row: dict) -> dict:
 # 1. NASA Astronomy Picture of the Day (No API key!)
 # ---------------------------------------------------------------------------
 async def fetch_apod() -> dict:
+    import html as _html
+    import re as _re
+
+    def _strip_html(raw: Any) -> str:
+        text = _html.unescape(str(raw or ""))
+        text = _re.sub(r"<[^>]+>", " ", text)
+        return _re.sub(r"\s+", " ", text).strip()
+
     key = "nasa:apod"
     cached = await asyncio.to_thread(_cache_get, key)
-    if cached:
+    if cached and cached.get("url") and "/image-article/" not in str(cached.get("url")):
         return cached
     try:
         data = await _fetch_json("https://science.nasa.gov/wp-json/wp/v2/apod-basic", timeout=12)
         item = data[0] if isinstance(data, list) and data else data
+        raw_url = str(item.get("url") or "").strip()
+        raw_hdurl = str(item.get("hdurl") or "").strip()
+        raw_img = str(item.get("image_url") or "").strip()
+        is_image_url = lambda u: bool(u) and any(
+            u.lower().split("?")[0].endswith(ext) for ext in (".jpg", ".jpeg", ".png", ".webp", ".gif")
+        )
+        image_url = (
+            raw_hdurl if is_image_url(raw_hdurl)
+            else raw_url if is_image_url(raw_url)
+            else raw_img if is_image_url(raw_img)
+            else raw_hdurl or raw_img or ""
+        )
+        if not image_url and "/image-article/" not in raw_url:
+            image_url = raw_url
+        explanation = _strip_html(item.get("explanation") or item.get("excerpt") or "")
+        explanation = _re.sub(r"^Explanation:\s*", "", explanation, flags=_re.IGNORECASE).strip()
         result = {
             "status": "Success",
             "source": "NASA APOD",
-            "title": item.get("title") or item.get("headline") or "Astronomy Picture of the Day",
+            "title": _strip_html(item.get("title") or item.get("headline") or "Astronomy Picture of the Day"),
             "date": item.get("date") or _now_utc().date().isoformat(),
-            "explanation": item.get("explanation") or item.get("excerpt") or "",
-            "url": item.get("url") or item.get("hdurl") or item.get("image_url") or "",
-            "hdurl": item.get("hdurl") or item.get("url") or "",
+            "explanation": explanation,
+            "url": image_url,
+            "hdurl": raw_hdurl or image_url,
+            "page_url": item.get("permalink") or (raw_url if "/image-article/" in raw_url else ""),
             "media_type": item.get("media_type") or "image",
-            "copyright": item.get("copyright") or "NASA",
+            "copyright": _strip_html(item.get("copyright") or item.get("credit") or "NASA") or "NASA",
         }
         return await asyncio.to_thread(_cache_set, key, "NASA APOD", result, 21600)
     except Exception as exc:

@@ -1,0 +1,246 @@
+{
+  "executed_at_utc": "2026-12-20T08:44:46.306024+00:00",
+  "module": "all",
+  "dry_run": false,
+  "results": {
+    "catalog": {
+      "pscomppars": {
+        "run_id": "catalog-ps-d16029ea",
+        "pipeline_name": "catalog_pscomppars",
+        "source_id": "nasa_pscomppars",
+        "started_at": "2026-12-20T08:44:46.306024+00:00",
+        "finished_at": "2026-12-20T08:44:48.836899+00:00",
+        "duration_seconds": 2.532,
+        "status": "success",
+        "records_extracted": 6488,
+        "records_validated": 6488,
+        "records_rejected": 0,
+        "records_inserted": 2336,
+        "records_updated": 4152,
+        "dataset_version": "b3531e27244d",
+        "checksum": "b3531e27244d3ec4b68a1a4f7a093c1151207e3244aeb09dba771d05248c9414",
+        "cleaning": {
+          "rows_input": 6488,
+          "cols_input": 84,
+          "rows_output": 6488,
+          "cols_output": 84,
+          "inf_values_replaced_with_null": 0,
+          "exact_duplicates_removed": 0,
+          "missing_cells_total": 72168,
+          "missing_pct": 13.24
+        },
+        "validation": {
+          "dataset_name": "pscomppars",
+          "passed": true,
+          "rows_total": 6488,
+          "rows_valid": 6488,
+          "rows_quarantined": 0,
+          "rows_flagged": 2,
+          "schema_errors": [],
+          "quality_checks": {
+            "flag:extreme_stellar_flux_gt_1e5": 2
+          },
+          "quarantine_path": null,
+          "validated_at_utc": "2026-12-20T08:44:48.863179+00:00"
+        }
+      },
+      "stellarhosts": {
+        "run_id": "catalog-st-7757e953",
+        "pipeline_name": "catalog_stellarhosts",
+        "source_id": "nasa_stellarhosts",
+        "started_at": "2026-12-20T08:44:48.863179+00:00",
+        "finished_at": "2026-12-20T08:44:51.501759+00:00",
+        "duration_seconds": 2.64,
+        "status": "success",
+        "records_extracted": 48196,
+        "records_validated": 5350,
+        "records_rejected": 0,
+        "records_inserted": 5350,
+        "records_updated": 0,
+        "dataset_version": "0fa5ba034e93",
+        "checksum": "0fa5ba034e9318a9380f4e6e745890a8e21a942d7e6e1e51f700d9de06ef76e1",
+        "cleaning": {
+          "rows_input": 48196,
+          "cols_input": 44,
+          "rows_output": 41466,
+          "cols_output": 44,
+          "inf_values_replaced_with_null": 0,
+          "exact_duplicates_removed": 6730,
+          "missing_cells_total": 384623,
+          "missing_pct": 21.08
+        },
+        "validation": {
+          "dataset_name": "stellarhosts",
+          "passed": true,
+          "rows_total": 5350,
+          "rows_valid": 5350,
+          "rows_quarantined": 0,
+          "rows_flagged": 0,
+          "schema_errors": [],
+          "quality_checks": {},
+          "quarantine_path": null,
+          "validated_at_utc": "2026-12-20T08:44:51.563544+00:00"
+        }
+      },
+      "object_aliases": {
+        "total": 42541,
+        "inserted": 42541,
+        "unchanged": 0
+      }
+    },
+    "detection": {
+      "tess_toi": {
+        "run_id": "det-toi-29e64e77",
+        "pipeline_name": "detection_tess_toi",
+        "source_id": "nasa_tess_toi",
+        "started_at": "2026-12-20T08:45:00.955937+00:00",
+        "finished_at": "2026-12-20T08:45:03.328174+00:00",
+        "duration_seconds": 2.375,
+        "status": "success",
+        "records_extracted": 8183,
+        "records_validated": 8183,
+        "records_rejected": 0,
+        "records_inserted": 8183,
+        "records_updated": 0,
+        "dataset_version": "33dc2203ec7c",
+        "checksum": "33dc2203ec7c67b303d689c2f21fa1a0677ded1dd0fa92b25c33a8d471440277",
+        "cleaning": {
+          "rows_input": 8183,
+          "cols_input": 65,
+          "rows_output": 8183,
+          "cols_output": 65,
+          "inf_values_replaced_with_null": 0,
+          "exact_duplicates_removed": 0,
+          "missing_cells_total": 68486,
+          "missing_pct": 12.88
+        }
+      },
+      "microlensing": {
+        "rows_valid": 927,
+        "unique_planets": 296,
+        "cleaning": {
+          "rows_input": 927,
+          "cols_input": 75,
+          "rows_output": 927,
+          "cols_output": 75,
+          "inf_values_replaced_with_null": 0,
+          "exact_duplicates_removed": 0,
+          "missing_cells_total": 15831,
+          "missing_pct": 22.77
+        }
+      },
+      "direct_imaging": {
+        "rows_valid": 49,
+        "unique_planets": 49,
+        "cleaning": {
+          "rows_input": 49,
+          "cols_input": 101,
+          "rows_output": 49,
+          "cols_output": 101,
+          "inf_values_replaced_with_null": 0,
+          "exact_duplicates_removed": 0,
+          "missing_cells_total": 1774,
+          "missing_pct": 35.85
+        }
+      },
+      "kepler_koi": {
+        "rows_valid": 9564,
+        "cleaning": {
+          "rows_input": 9564,
+          "cols_input": 49,
+          "rows_output": 9564,
+          "cols_output": 49,
+          "inf_values_replaced_with_null": 0,
+          "exact_duplicates_removed": 0,
+          "missing_cells_total": 40103,
+          "missing_pct": 8.56
+        }
+      }
+    },
+    "habitability": {
+      "run_id": "hab-hwc-8f467f7c",
+      "pipeline_name": "habitability_hwc",
+      "source_id": "phl_hwc",
+      "started_at": "2026-12-20T08:45:04.037278+00:00",
+      "finished_at": "2026-12-20T08:45:04.752233+00:00",
+      "duration_seconds": 0.718,
+      "status": "success",
+      "records_extracted": 5599,
+      "records_validated": 5599,
+      "records_rejected": 0,
+      "records_inserted": 0,
+      "records_updated": 0,
+      "dataset_version": "cc8a68b0181e",
+      "checksum": "cc8a68b0181e87ab00ddae9d7cedb6ead10a43cbaa43fb5fdb349af8aaf20e3a",
+      "cleaning": {
+        "rows_input": 5599,
+        "cols_input": 118,
+        "rows_output": 5599,
+        "cols_output": 118,
+        "inf_values_replaced_with_null": 0,
+        "exact_duplicates_removed": 0,
+        "missing_cells_total": 83981,
+        "missing_pct": 12.71
+      },
+      "p_habitable_distribution": {
+        "0": 5529,
+        "2": 41,
+        "1": 29
+      },
+      "scientific_note": "P_HABITABLE is a PHL proxy label for physical suitability, NOT evidence of extraterrestrial life."
+    },
+    "biosignatures": {
+      "run_id": "bio-spec-b94a02d7",
+      "pipeline_name": "biosignatures_spectra",
+      "source_id": "nasa_atmospheres_spectra",
+      "started_at": "2026-12-20T08:45:04.794533+00:00",
+      "finished_at": "2026-12-20T08:45:05.157806+00:00",
+      "duration_seconds": 0.36,
+      "status": "success",
+      "records_extracted": 1898,
+      "records_validated": 1495,
+      "records_rejected": 0,
+      "records_inserted": 1495,
+      "records_updated": 0,
+      "dataset_version": "950beb1376e4",
+      "checksum": "950beb1376e4aff821ba69433eff26ca899ef5159f96b51e0ee6653ac259cdde",
+      "spectra_cleaning": {
+        "rows_input": 1898,
+        "cols_input": 11,
+        "rows_output": 1889,
+        "cols_output": 11,
+        "inf_values_replaced_with_null": 0,
+        "exact_duplicates_removed": 9,
+        "missing_cells_total": 2304,
+        "missing_pct": 11.09
+      },
+      "jwst_obs_summary_rows": 744,
+      "molecular_evidence": {
+        "total": 6,
+        "inserted": 6,
+        "updated": 0
+      }
+    },
+    "solar_system": {
+      "run_id": "solar-ref-f160e6be",
+      "pipeline_name": "solar_system_reference",
+      "source_id": "jpl_solar_system_reference",
+      "started_at": "2026-12-20T08:45:05.171424+00:00",
+      "finished_at": "2026-12-20T08:45:05.200109+00:00",
+      "duration_seconds": 0.032,
+      "status": "success",
+      "records_extracted": 25,
+      "records_validated": 25,
+      "records_rejected": 0,
+      "records_inserted": 25,
+      "records_updated": 0,
+      "dataset_version": "6aecdc514420",
+      "checksum": "6aecdc51442037234db8855d0bdcce8c27be3d3d2ef624123627215cf8ac4741",
+      "image_assets": {
+        "total": 3,
+        "inserted": 3,
+        "updated": 0
+      }
+    }
+  }
+}

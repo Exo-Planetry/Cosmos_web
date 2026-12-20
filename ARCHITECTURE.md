@@ -1,4 +1,3 @@
-# COSMOS 5.0 Architecture
 
 ## Product
 Evidence-driven exoplanet analysis platform. Observed/catalogued, derived and simulated values are explicitly separated.

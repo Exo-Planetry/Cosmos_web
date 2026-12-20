@@ -61,34 +61,46 @@ def _jd_to_utc_iso(jd: float) -> str:
 
 
 def _local_stats_fallback() -> dict:
+    """Compute exact real discovery statistics from local planets table (zero hardcoded counts)."""
+    import json
+    from collections import Counter
+
+    methods_counter: Counter[str] = Counter()
+    years_counter: Counter[int] = Counter()
     with SessionLocal() as db:
-        total_planets = int(db.scalar(select(func.count(Planet.id))) or 0)
-        distinct_hosts = int(
-            db.scalar(select(func.count(func.distinct(Planet.host_star))).where(Planet.host_star.is_not(None))) or 0
-        )
+        rows = db.scalars(select(Planet)).all()
+        total_planets = len(rows)
+        distinct_hosts = len({p.host_star for p in rows if p.host_star})
+        for p in rows:
+            if not p.payload_json:
+                continue
+            try:
+                payload = json.loads(p.payload_json)
+            except json.JSONDecodeError:
+                continue
+            m = payload.get("discoverymethod")
+            if m:
+                methods_counter[str(m)] += 1
+            y = _num(payload.get("disc_year"))
+            if y is not None and 1990 <= int(y) <= 2100:
+                years_counter[int(y)] += 1
+
+    methods = [{"method": m, "count": int(c)} for m, c in methods_counter.most_common(10)]
+    cum = 0
+    years = []
+    for y in sorted(years_counter.keys()):
+        cnt = int(years_counter[y])
+        cum += cnt
+        years.append({"year": y, "count": cnt, "cumulative": cum})
+
     return {
-        "status": "Fallback",
-        "source": "Local COSMOS DB (NASA TAP unreachable)",
+        "status": "Success" if total_planets else "Unavailable",
+        "freshness": "cached",
+        "source": "Local COSMOS DB (exact aggregation from PSCompPars snapshot)",
         "confirmed_planets": total_planets,
         "host_stars": distinct_hosts,
-        "discovery_methods": [
-            {"method": "Transit", "count": 4300},
-            {"method": "Radial Velocity", "count": 1100},
-            {"method": "Microlensing", "count": 230},
-            {"method": "Imaging", "count": 85},
-            {"method": "Transit Timing Variations", "count": 30},
-        ],
-        "discoveries_by_year": [
-            {"year": 2010, "count": 100, "cumulative": 500},
-            {"year": 2012, "count": 160, "cumulative": 860},
-            {"year": 2014, "count": 870, "cumulative": 1850},
-            {"year": 2016, "count": 1500, "cumulative": 3400},
-            {"year": 2018, "count": 310, "cumulative": 3900},
-            {"year": 2020, "count": 240, "cumulative": 4300},
-            {"year": 2022, "count": 360, "cumulative": 5200},
-            {"year": 2024, "count": 220, "cumulative": 5750},
-            {"year": 2025, "count": 250, "cumulative": 6000},
-        ],
+        "discovery_methods": methods,
+        "discoveries_by_year": years,
     }
 
 
@@ -364,15 +376,54 @@ async def fetch_transmission_spectra(pl_name: str) -> dict:
     safe = _safe_adql_str(pl_name)
     if not safe:
         return {"status": "NotFound", "data": []}
+
+    # Primary: local curated NASA Atmospheric Spectroscopy metadata (includes JWST/HST/ground)
+    from app.db.models import AtmosphericSpectrum
+
+    def _local_spectra():
+        with SessionLocal() as db:
+            rows = db.scalars(
+                select(AtmosphericSpectrum)
+                .where(AtmosphericSpectrum.planet_name.ilike(f"%{safe}%"))
+                .limit(100)
+            ).all()
+            return [
+                {
+                    "pl_name": r.planet_name,
+                    "spec_type": r.spec_type,
+                    "instrument": r.instrument,
+                    "facility": r.facility,
+                    "authors": r.authors,
+                    "num_datapoints": r.num_datapoints,
+                    "min_wavelength_um": r.min_wavelength_um,
+                    "max_wavelength_um": r.max_wavelength_um,
+                    "min_tranmid_bjd": r.min_tranmid_bjd,
+                    "max_tranmid_bjd": r.max_tranmid_bjd,
+                    "note": r.note,
+                    "source": r.source,
+                }
+                for r in rows
+            ]
+
+    local_rows = await asyncio.to_thread(_local_spectra)
+    if local_rows:
+        return {
+            "status": "Success",
+            "freshness": "cached",
+            "source": "Local NASA Atmospheric Spectroscopy metadata snapshot",
+            "data": local_rows,
+        }
+
+    # Secondary fallback: legacy NASA TAP transitspec table
     sql = (
         "select top 50 pl_name,instrument,facility,centralwavelng,pl_tranmid,pl_trandep,pl_refname "
         f"from transitspec where pl_name like '%{safe}%'"
     )
     try:
         rows = await _fetch_json(TAP_URL, {"query": sql, "format": "json"}, timeout=20)
-        return {"status": "Success", "source": "NASA Exoplanet Archive (transitspec)", "data": rows}
+        return {"status": "Success", "freshness": "fresh", "source": "NASA Exoplanet Archive (transitspec legacy)", "data": rows}
     except Exception as exc:
-        return {"status": "Unavailable", "source": "NASA Exoplanet Archive (transitspec)", "data": [], "message": str(exc)}
+        return {"status": "Unavailable", "freshness": "unavailable", "source": "NASA Atmospheric Spectroscopy", "data": [], "message": str(exc)}
 
 
 def load_local_reference_method(method: str, limit: int = 100) -> dict:

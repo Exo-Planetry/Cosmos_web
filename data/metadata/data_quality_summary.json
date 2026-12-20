@@ -1,0 +1,84 @@
+{
+  "generated_at_utc": "2026-12-20T08:40:56.776719+00:00",
+  "total_files": 25,
+  "total_size_human": "107.67 MB",
+  "csv_files": 24,
+  "binary_files": 1,
+  "byte_duplicates_count": 0,
+  "byte_duplicates": [],
+  "total_rows_across_csvs": 281626,
+  "files_with_parse_errors": [],
+  "files_with_infinite_values": [],
+  "files_with_exact_duplicates": [
+    {
+      "file": "data/Planetary Systems/STELLARHOSTS_2026.12.19_23.35.51.csv",
+      "exact_duplicate_rows": 6730
+    },
+    {
+      "file": "data/Planetary Systems/table.csv",
+      "exact_duplicate_rows": 9
+    },
+    {
+      "file": "data/Planetary Systems/table_observations_summary.csv",
+      "exact_duplicate_rows": 20
+    },
+    {
+      "file": "data/Planetary Systems/transit.csv",
+      "exact_duplicate_rows": 41
+    },
+    {
+      "file": "data/reference/direct_imaging_catalog.csv",
+      "exact_duplicate_rows": 63
+    },
+    {
+      "file": "data/reference/transit_catalog.csv",
+      "exact_duplicate_rows": 5384
+    },
+    {
+      "file": "data/Transit Surveys/k2pandc_2026.12.20_00.18.45.csv",
+      "exact_duplicate_rows": 13
+    }
+  ],
+  "files_with_high_missingness_gt_50pct": [
+    {
+      "file": "data/reference/microlensing_catalog.csv",
+      "missing_pct": 56.34
+    }
+  ],
+  "by_quality_status": {
+    "good": 17,
+    "binary_not_parsed_safely": 1,
+    "needs_cleaning": 7
+  },
+  "consumer_coverage": {
+    "files_actively_used_by_app": [
+      "data/reference/direct_imaging_catalog.csv",
+      "data/reference/microlensing_catalog.csv",
+      "data/reference/transit_catalog.csv"
+    ],
+    "files_unused_before_etl": [
+      "data/Habitable/hwc.csv",
+      "data/Habitable/hwc.sav",
+      "data/Kepler/cumulative_2026.12.19_23.37.35.csv",
+      "data/Kepler/fpwg_2026.12.20_00.17.16.csv",
+      "data/Kepler/kep_conf_names_2026.12.20_00.17.44.csv",
+      "data/Kepler/koiapp_2026.12.20_00.16.55.csv",
+      "data/Kepler/q1_q17_dr25_tce_2026.12.20_00.17.29.csv",
+      "data/Planetary Systems/directimaging_2026.12.19_23.33.48.csv",
+      "data/Planetary Systems/ML_2026.12.19_23.33.25.csv",
+      "data/Planetary Systems/PS_2026.12.19_23.34.41.csv",
+      "data/Planetary Systems/PS_2026.12.19_23.35.29.csv",
+      "data/Planetary Systems/PSCompPars_2026.12.19_23.36.22.csv",
+      "data/Planetary Systems/STELLARHOSTS_2026.12.19_23.35.51.csv",
+      "data/Planetary Systems/table.csv",
+      "data/Planetary Systems/table_observations_summary.csv",
+      "data/Planetary Systems/transit.csv",
+      "data/Transit Surveys/k2_conf_names_2026.12.20_00.18.55.csv",
+      "data/Transit Surveys/k2pandc_2026.12.20_00.18.45.csv",
+      "data/Transit Surveys/KELTP_2026.12.20_00.19.03.csv",
+      "data/Transit Surveys/PS_2026.12.20_00.18.17.csv",
+      "data/Transit Surveys/TOI_2026.12.20_00.18.35.csv",
+      "data/Transit Surveys/XO_2026.12.20_00.19.13.csv"
+    ]
+  }
+}

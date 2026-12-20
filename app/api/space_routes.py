@@ -5,6 +5,7 @@ from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
 
 from app.core.limits import check_rate_limit
+from app.core.security import require_role
 from app.db import repository as repo
 from app.science.habitability import habitable_zone_bounds
 from app.science.transit_sim import simulate_transit_curve
@@ -54,6 +55,7 @@ async def get_recent(request: Request, limit: int = 25):
 
 @space_router.post("/catalog/sync")
 async def sync_catalog(request: Request, limit: int = 300):
+    require_role(request, "researcher", "admin")
     check_rate_limit(request, limit=10)
     try:
         return await space.sync_pscomppars_to_db(limit)
@@ -85,6 +87,7 @@ async def get_tess(
 
 @space_router.post("/tess/sync")
 async def sync_tess(request: Request, limit: int = 200):
+    require_role(request, "researcher", "admin")
     check_rate_limit(request, limit=10)
     try:
         return await space.sync_tess_candidates(limit)

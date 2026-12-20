@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Globe2, Moon, Orbit, Search, Sparkles, X } from 'lucide-react';
 import { apiFetch } from '../lib/api';
 import { formatNum } from '../lib/format';
-import type { SolarSystemApiPlanet } from '../types/api';
+import ImageFallback from '../components/common/ImageFallback';
 
 interface PlanetCardData {
   name: string;
@@ -18,6 +18,9 @@ interface PlanetCardData {
   gravity: string;
   densityGCm3?: number;
   escapeVelocityKmS?: number;
+  siderealRotationHours?: number | null;
+  solarDayHours?: number | null;
+  snapshotDate?: string | null;
 }
 
 const SOLAR_SYSTEM: PlanetCardData[] = [
@@ -54,9 +57,20 @@ const SolarSystem = () => {
 
   useEffect(() => {
     const controller = new AbortController();
-    apiFetch<{ status: string; data: SolarSystemApiPlanet[] }>('/api/solar-system/planets', {
-      signal: controller.signal,
-    })
+    apiFetch<{
+      data?: Array<{
+        name: string;
+        mass_earth?: number | null;
+        radius_earth?: number | null;
+        density_g_cm3?: number | null;
+        surface_gravity_m_s2?: number | null;
+        escape_velocity_km_s?: number | null;
+        sidereal_rotation_hours?: number | null;
+        solar_day_hours?: number | null;
+        known_moons_snapshot?: number;
+        snapshot_date?: string | null;
+      }>;
+    }>('/api/v1/solar-system/bodies', { signal: controller.signal })
       .then((res) => {
         if (!res.data?.length) return;
         const byName = new Map(res.data.map((p) => [p.name.toLowerCase(), p]));
@@ -66,13 +80,18 @@ const SolarSystem = () => {
             if (!live) return local;
             return {
               ...local,
-              mass: live.mass_earth,
-              radius: live.radius_earth,
-              densityGCm3: live.physics?.density_g_cm3,
-              escapeVelocityKmS: live.physics?.escape_velocity_km_s,
-              gravity: live.physics?.surface_gravity_m_s2
-                ? `${live.physics.surface_gravity_m_s2.toFixed(2)} m/s²`
-                : local.gravity,
+              mass: live.mass_earth ?? local.mass,
+              radius: live.radius_earth ?? local.radius,
+              moons: live.known_moons_snapshot ?? local.moons,
+              densityGCm3: live.density_g_cm3 ?? local.densityGCm3,
+              escapeVelocityKmS: live.escape_velocity_km_s ?? local.escapeVelocityKmS,
+              siderealRotationHours: live.sidereal_rotation_hours ?? null,
+              solarDayHours: live.solar_day_hours ?? null,
+              snapshotDate: live.snapshot_date ?? null,
+              gravity:
+                live.surface_gravity_m_s2 != null
+                  ? `${live.surface_gravity_m_s2.toFixed(2)} m/s²`
+                  : local.gravity,
             };
           })
         );
@@ -241,7 +260,7 @@ const SolarSystem = () => {
                 </div>
                 <div className="relative z-10 p-1 rounded-full bg-card border-4 border-border shadow-xl overflow-hidden h-28 w-28 flex items-center justify-center">
                   {planetImageUrl ? (
-                    <img
+                    <ImageFallback
                       src={planetImageUrl}
                       alt={selectedPlanet.name}
                       className="h-full w-full object-cover rounded-full"

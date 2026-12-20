@@ -1,0 +1,296 @@
+schema_version: "1.0.0"
+updated_at: "2026-12-20"
+default_storage_budget_gb: 5.0
+default_max_download_mb: 100
+
+allowed_domains:
+  - exoplanetarchive.ipac.caltech.edu
+  - phl.upr.edu
+  - mast.stsci.edu
+  - archive.stsci.edu
+  - ssd.jpl.nasa.gov
+  - ssd-api.jpl.nasa.gov
+  - images-api.nasa.gov
+  - science.nasa.gov
+  - eonet.gsfc.nasa.gov
+  - simbad.cds.unistra.fr
+  - gea.esac.esa.int
+  - vizier.cds.unistra.fr
+
+sources:
+  nasa_pscomppars:
+    enabled: true
+    provider: NASA Exoplanet Archive (IPAC/Caltech)
+    module: catalog
+    type: tap
+    endpoint: https://exoplanetarchive.ipac.caltech.edu/TAP/sync
+    table: pscomppars
+    format: csv
+    local_snapshot: data/Planetary Systems/PSCompPars_2026.12.19_23.36.22.csv
+    refresh_hours: 12
+    storage: database
+    primary_key:
+      - pl_name
+    required_columns:
+      - pl_name
+      - hostname
+    license: Public domain / NASA Open Data Policy (cite archive)
+    attribution: NASA Exoplanet Archive, IPAC/Caltech
+    fallback: last_valid_snapshot
+
+  nasa_stellarhosts:
+    enabled: true
+    provider: NASA Exoplanet Archive (IPAC/Caltech)
+    module: catalog
+    type: tap
+    endpoint: https://exoplanetarchive.ipac.caltech.edu/TAP/sync
+    table: stellarhosts
+    format: csv
+    local_snapshot: data/Planetary Systems/STELLARHOSTS_2026.12.19_23.35.51.csv
+    refresh_hours: 24
+    storage: database
+    primary_key:
+      - hostname
+    required_columns:
+      - hostname
+    license: Public domain / NASA Open Data Policy (cite archive)
+    attribution: NASA Exoplanet Archive, IPAC/Caltech
+    fallback: last_valid_snapshot
+
+  nasa_kepler_koi:
+    enabled: true
+    provider: NASA Exoplanet Archive (IPAC/Caltech)
+    module: detection
+    type: tap
+    endpoint: https://exoplanetarchive.ipac.caltech.edu/TAP/sync
+    table: cumulative
+    format: csv
+    local_snapshot: data/Kepler/cumulative_2026.12.19_23.37.35.csv
+    refresh_hours: 168
+    storage: versioned_ml_dataset
+    time_system: BKJD
+    primary_key:
+      - kepoi_name
+    required_columns:
+      - kepid
+      - kepoi_name
+      - koi_disposition
+    license: Public domain / NASA Open Data Policy
+    attribution: NASA Exoplanet Archive Kepler KOI Cumulative Table
+    fallback: last_valid_snapshot
+
+  nasa_kepler_conf_names:
+    enabled: true
+    provider: NASA Exoplanet Archive (IPAC/Caltech)
+    module: catalog
+    type: local_snapshot
+    local_snapshot: data/Kepler/kep_conf_names_2026.12.20_00.17.44.csv
+    refresh_hours: 168
+    storage: database_aliases
+    primary_key:
+      - pl_name
+    required_columns:
+      - kepid
+      - koi_name
+      - pl_name
+    license: Public domain / NASA Open Data Policy
+    attribution: NASA Exoplanet Archive Kepler Confirmed Names
+
+  nasa_k2_conf_names:
+    enabled: true
+    provider: NASA Exoplanet Archive (IPAC/Caltech)
+    module: catalog
+    type: local_snapshot
+    local_snapshot: data/Transit Surveys/k2_conf_names_2026.12.20_00.18.55.csv
+    refresh_hours: 168
+    storage: database_aliases
+    primary_key:
+      - pl_name
+    required_columns:
+      - epic_id
+      - k2_name
+      - pl_name
+    license: Public domain / NASA Open Data Policy
+    attribution: NASA Exoplanet Archive K2 Confirmed Names
+
+  nasa_tess_toi:
+    enabled: true
+    provider: NASA Exoplanet Archive (IPAC/Caltech)
+    module: detection
+    type: tap
+    endpoint: https://exoplanetarchive.ipac.caltech.edu/TAP/sync
+    table: toi
+    format: csv
+    local_snapshot: data/Transit Surveys/TOI_2026.12.20_00.18.35.csv
+    refresh_hours: 12
+    storage: database
+    time_system: BJD
+    transit_depth_unit: ppm
+    primary_key:
+      - toi
+    required_columns:
+      - toi
+      - tid
+    license: Public domain / NASA Open Data Policy
+    attribution: NASA Exoplanet Archive TESS TOI Table
+    fallback: last_valid_snapshot
+
+  nasa_microlensing:
+    enabled: true
+    provider: NASA Exoplanet Archive (IPAC/Caltech)
+    module: detection
+    type: tap
+    endpoint: https://exoplanetarchive.ipac.caltech.edu/TAP/sync
+    table: ml
+    format: csv
+    local_snapshot: data/Planetary Systems/ML_2026.12.19_23.33.25.csv
+    refresh_hours: 168
+    storage: processed_catalog
+    primary_key:
+      - pl_name
+    required_columns:
+      - pl_name
+    license: Public domain / NASA Open Data Policy
+    attribution: NASA Exoplanet Archive Microlensing Table
+    fallback: last_valid_snapshot
+
+  nasa_direct_imaging:
+    enabled: true
+    provider: NASA Exoplanet Archive (IPAC/Caltech)
+    module: detection
+    type: local_snapshot
+    local_snapshot: data/Planetary Systems/directimaging_2026.12.19_23.33.48.csv
+    refresh_hours: 168
+    storage: processed_catalog
+    primary_key:
+      - plntname
+    required_columns:
+      - plntname
+    license: Public domain / NASA Open Data Policy
+    attribution: NASA Exoplanet Archive Direct Imaging Table
+    fallback: last_valid_snapshot
+
+  phl_hwc:
+    enabled: true
+    provider: Planetary Habitability Laboratory (UPR Arecibo)
+    module: habitability
+    type: local_reference
+    endpoint: https://phl.upr.edu/hwc/data
+    local_snapshot: data/Habitable/hwc.csv
+    refresh_hours: 168
+    storage: versioned_reference
+    primary_key:
+      - P_NAME
+    required_columns:
+      - P_NAME
+    license: Academic open research use (cite PHL/UPR Arecibo)
+    attribution: PHL Habitable Worlds Catalog (hwc.csv)
+    note: Binary sibling hwc.sav is excluded from automated ingestion for security.
+    fallback: last_valid_snapshot
+
+  nasa_atmospheres_spectra:
+    enabled: true
+    provider: NASA Exoplanet Archive Atmospheric Spectroscopy
+    module: biosignatures
+    type: local_snapshot
+    endpoint: https://exoplanetarchive.ipac.caltech.edu/docs/atmospheres/atmospheres_home.html
+    local_snapshot: data/Planetary Systems/table.csv
+    refresh_hours: 24
+    storage: database
+    required_columns:
+      - PL_NAME
+      - SPEC_TYPE
+    license: Public domain / NASA Open Data Policy
+    attribution: NASA Exoplanet Archive Atmospheric Spectroscopy Table
+    fallback: last_valid_snapshot
+
+  nasa_jwst_obs_summary:
+    enabled: true
+    provider: NASA Exoplanet Archive / JWST
+    module: biosignatures
+    type: local_snapshot
+    endpoint: https://exoplanetarchive.ipac.caltech.edu/docs/atmospheres/atmospheres_home.html
+    local_snapshot: data/Planetary Systems/table_observations_summary.csv
+    refresh_hours: 24
+    storage: database
+    required_columns:
+      - PL_NAME
+      - PROGRAM
+      - INSTRUMENT
+    license: Public domain / NASA Open Data Policy
+    attribution: NASA Exoplanet Archive JWST Atmospheric Observations Summary
+    fallback: last_valid_snapshot
+
+  jpl_solar_system_reference:
+    enabled: true
+    provider: NASA JPL Solar System Dynamics & NSSDC Fact Sheets
+    module: solar-system
+    type: local_reference
+    endpoint: https://ssd.jpl.nasa.gov/planets/phys_par.html
+    local_snapshot: pipelines/config/solar_system_reference.json
+    refresh_hours: 720
+    storage: database
+    primary_key:
+      - body_id
+    required_columns:
+      - body_id
+      - name
+      - body_type
+    license: Public domain / NASA JPL
+    attribution: NASA JPL Physical Parameters & NSSDC Planetary Fact Sheets
+
+  jpl_horizons:
+    enabled: true
+    provider: NASA JPL Horizons
+    module: solar-system
+    type: api
+    endpoint: https://ssd.jpl.nasa.gov/api/horizons.api
+    storage: response_cache
+    refresh_hours: 12
+    license: Public domain / NASA JPL
+    attribution: NASA JPL Horizons System
+
+  mast_observations:
+    enabled: true
+    provider: STScI MAST Archive
+    module: detection
+    type: on_demand
+    endpoint: https://mast.stsci.edu/api/v0/invoke
+    storage: bounded_file_cache
+    refresh_hours: 24
+    license: Public archive (mission-specific citation)
+    attribution: Mikulski Archive for Space Telescopes (STScI)
+
+  simbad_tap:
+    enabled: true
+    provider: CDS SIMBAD
+    module: catalog
+    type: api
+    endpoint: https://simbad.cds.unistra.fr/simbad/sim-tap/sync
+    storage: response_cache
+    refresh_hours: 24
+    license: Open academic research use (cite CDS/SIMBAD)
+    attribution: CDS SIMBAD Astronomical Database
+
+  esa_gaia_dr3:
+    enabled: false
+    provider: ESA Gaia Archive
+    module: detection
+    type: on_demand
+    endpoint: https://gea.esac.esa.int/tap-server/tap/sync
+    storage: targeted_api_queries
+    refresh_hours: 168
+    license: ESA Gaia Open Data Policy
+    attribution: European Space Agency Gaia DR3
+    note: Intentionally kept on-demand; never bulk-download full Gaia catalog.
+
+  nasa_image_library:
+    enabled: true
+    provider: NASA Image and Video Library
+    module: solar-system
+    type: api
+    endpoint: https://images-api.nasa.gov/search
+    storage: response_cache
+    refresh_hours: 24
+    license: NASA Media Usage Guidelines
+    attribution: NASA Image and Video Library

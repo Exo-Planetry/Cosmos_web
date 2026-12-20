@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-20T08:40:56.779078+00:00",
+  "sources": [
+    {
+      "source_id": "nasa_pscomppars",
+      "provider": "NASA Exoplanet Archive (IPAC/Caltech)",
+      "type": "tap",
+      "endpoint": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+      "table": "pscomppars",
+      "local_snapshot": "data/Planetary Systems/PSCompPars_2026.12.19_23.36.22.csv",
+      "storage": "postgresql_or_sqlite",
+      "refresh_hours": 12,
+      "primary_key": [
+        "pl_name"
+      ],
+      "required_columns": [
+        "pl_name",
+        "hostname"
+      ],
+      "status": "local_present"
+    },
+    {
+      "source_id": "nasa_stellarhosts",
+      "provider": "NASA Exoplanet Archive (IPAC/Caltech)",
+      "type": "tap",
+      "endpoint": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+      "table": "stellarhosts",
+      "local_snapshot": "data/Planetary Systems/STELLARHOSTS_2026.12.19_23.35.51.csv",
+      "storage": "postgresql_or_sqlite",
+      "refresh_hours": 24,
+      "primary_key": [
+        "hostname"
+      ],
+      "required_columns": [
+        "hostname"
+      ],
+      "status": "local_present"
+    },
+    {
+      "source_id": "nasa_kepler_koi",
+      "provider": "NASA Exoplanet Archive (IPAC/Caltech)",
+      "type": "tap",
+      "endpoint": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+      "table": "cumulative",
+      "local_snapshot": "data/Kepler/cumulative_2026.12.19_23.37.35.csv",
+      "storage": "versioned_local_ml_dataset",
+      "refresh_hours": 168,
+      "primary_key": [
+        "kepoi_name"
+      ],
+      "required_columns": [
+        "kepoi_name",
+        "kepid",
+        "koi_disposition"
+      ],
+      "status": "local_present"
+    },
+    {
+      "source_id": "nasa_tess_toi",
+      "provider": "NASA Exoplanet Archive (IPAC/Caltech)",
+      "type": "tap",
+      "endpoint": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+      "table": "toi",
+      "local_snapshot": "data/Transit Surveys/TOI_2026.12.20_00.18.35.csv",
+      "storage": "postgresql_or_sqlite",
+      "refresh_hours": 12,
+      "primary_key": [
+        "toi"
+      ],
+      "required_columns": [
+        "toi",
+        "tid"
+      ],
+      "status": "local_present"
+    },
+    {
+      "source_id": "nasa_microlensing",
+      "provider": "NASA Exoplanet Archive (IPAC/Caltech)",
+      "type": "tap",
+      "endpoint": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+      "table": "ml",
+      "local_snapshot": "data/Planetary Systems/ML_2026.12.19_23.33.25.csv",
+      "storage": "local_snapshot_and_db",
+      "refresh_hours": 168,
+      "primary_key": [
+        "pl_name"
+      ],
+      "required_columns": [
+        "pl_name"
+      ],
+      "status": "local_present"
+    },
+    {
+      "source_id": "nasa_direct_imaging",
+      "provider": "NASA Exoplanet Archive (IPAC/Caltech)",
+      "type": "local_snapshot",
+      "endpoint": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+      "local_snapshot": "data/Planetary Systems/directimaging_2026.12.19_23.33.48.csv",
+      "storage": "local_snapshot_and_db",
+      "refresh_hours": 168,
+      "primary_key": [
+        "pl_name"
+      ],
+      "required_columns": [
+        "pl_name"
+      ],
+      "status": "local_present"
+    },
+    {
+      "source_id": "phl_hwc",
+      "provider": "PHL Habitable Worlds Catalog (UPR Arecibo)",
+      "type": "local_reference",
+      "endpoint": "https://phl.upr.edu/hwc/data",
+      "local_snapshot": "data/Habitable/hwc.csv",
+      "storage": "versioned_local_reference",
+      "refresh_hours": 168,
+      "primary_key": [
+        "P_NAME"
+      ],
+      "required_columns": [
+        "P_NAME"
+      ],
+      "status": "local_present"
+    },
+    {
+      "source_id": "nasa_atmospheres",
+      "provider": "NASA Exoplanet Archive Atmospheric Spectroscopy",
+      "type": "local_snapshot",
+      "endpoint": "https://exoplanetarchive.ipac.caltech.edu/docs/atmospheres/atmospheres_home.html",
+      "local_snapshot": "data/Planetary Systems/table_observations_summary.csv",
+      "storage": "metadata_local_spectra_on_demand",
+      "refresh_hours": 24,
+      "status": "local_present_verify_schema"
+    },
+    {
+      "source_id": "jpl_horizons",
+      "provider": "NASA JPL Solar System Dynamics",
+      "type": "api",
+      "endpoint": "https://ssd.jpl.nasa.gov/api/horizons.api",
+      "storage": "response_cache",
+      "refresh_hours": 12,
+      "status": "api_on_demand"
+    },
+    {
+      "source_id": "mast_caom",
+      "provider": "STScI MAST",
+      "type": "on_demand",
+      "endpoint": "https://mast.stsci.edu/api/v0/invoke",
+      "storage": "bounded_file_cache",
+      "refresh_hours": 24,
+      "status": "api_on_demand"
+    },
+    {
+      "source_id": "simbad_tap",
+      "provider": "CDS SIMBAD",
+      "type": "api",
+      "endpoint": "https://simbad.cds.unistra.fr/simbad/sim-tap/sync",
+      "storage": "response_cache",
+      "refresh_hours": 24,
+      "status": "api_on_demand"
+    },
+    {
+      "source_id": "esa_gaia",
+      "provider": "ESA Gaia Archive",
+      "type": "on_demand",
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "storage": "targeted_api_queries",
+      "refresh_hours": 168,
+      "status": "not_yet_integrated_on_demand"
+    }
+  ]
+}

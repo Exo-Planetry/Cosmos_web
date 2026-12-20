@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { apiFetch } from '../lib/api';
 import { formatNum } from '../lib/format';
+import ImageFallback from '../components/common/ImageFallback';
 import type {
   ApodResponse,
   EonetEvent,
@@ -115,9 +116,10 @@ const SpaceHub = () => {
           <div className="lg:col-span-8 rounded-2xl border border-border bg-card overflow-hidden shadow-sm flex flex-col">
             <div className="relative h-72 sm:h-80 bg-muted/60 overflow-hidden">
               {apod?.url && apod.media_type !== 'video' ? (
-                <img
+                <ImageFallback
                   src={apod.url}
                   alt={apod.title}
+                  loading="eager"
                   className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                 />
               ) : (
@@ -366,10 +368,9 @@ const SpaceHub = () => {
                   className="group text-left rounded-xl border border-border bg-card overflow-hidden shadow-sm hover:border-blue-500/50 hover:shadow-md transition-all"
                 >
                   <div className="h-44 bg-muted/60 overflow-hidden">
-                    <img
+                    <ImageFallback
                       src={img.thumb_url}
                       alt={img.title}
-                      loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
@@ -412,7 +413,7 @@ const SpaceHub = () => {
               >
                 <X className="h-5 w-5" />
               </button>
-              <img
+              <ImageFallback
                 src={selectedImage.thumb_url}
                 alt={selectedImage.title}
                 className="max-h-[60vh] w-full object-contain"

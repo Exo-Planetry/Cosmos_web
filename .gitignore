@@ -7,5 +7,17 @@ __pycache__/
 uploads/*
 !uploads/.gitkeep
 models/false_positive_model.joblib
+models/classical_ml/*.joblib
+models/deep_learning/*.pt
+data/raw/
+data/staging/
+data/processed/
+data/training/
+data/cache/
+data/quarantine/
+data/Habitable/
+data/Kepler/
+data/Planetary Systems/
+data/Transit Surveys/
 frontend/node_modules/
 frontend/dist/

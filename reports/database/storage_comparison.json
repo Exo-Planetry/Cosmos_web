@@ -1,0 +1,10 @@
+{
+  "before_db_mb": 60.05,
+  "after_db_mb": 61.87,
+  "delta_mb": 1.82,
+  "reason": "Added 5 reference/ML metadata tables, 7 composite indexes, and 7 analytical views (zero duplicate catalog tables).",
+  "external_datasets_mb": 107.67,
+  "processed_csv_mb": 20.67,
+  "ml_training_mb": 1.81,
+  "model_artifacts_mb": 15.12
+}

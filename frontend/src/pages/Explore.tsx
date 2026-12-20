@@ -11,8 +11,9 @@ import {
   Search,
   Sparkles,
 } from 'lucide-react';
-import { apiFetch } from '../lib/api';
+import { ApiError, apiFetch } from '../lib/api';
 import { formatNum, toFiniteNumber } from '../lib/format';
+import SourceBadge from '../components/common/SourceBadge';
 import type { PlanetRecord, PlanetsResponse } from '../types/api';
 
 type SortKey = 'pl_name' | 'pl_rade' | 'pl_masse' | 'pl_orbper';
@@ -143,7 +144,11 @@ const Explore = () => {
       setSyncMessage(`Synced ${res.synced} enriched planets from NASA Exoplanet Archive (pscomppars).`);
       fetchPlanets();
     } catch (err) {
-      setSyncMessage(err instanceof Error ? err.message : 'Unable to sync NASA catalog.');
+      if (err instanceof ApiError && err.status === 401) {
+        setSyncMessage('Sign in as a researcher or admin to trigger a live NASA TAP catalog sync.');
+      } else {
+        setSyncMessage(err instanceof Error ? err.message : 'Unable to sync NASA catalog.');
+      }
     } finally {
       setSyncing(false);
     }
@@ -162,6 +167,7 @@ const Explore = () => {
             </p>
           </div>
           <div className="flex items-center gap-3">
+            <SourceBadge status="cached" label="Local PSCompPars DB" />
             <span className="text-xs text-muted-foreground hidden sm:inline">
               Page {page + 1} of {totalPages}
             </span>

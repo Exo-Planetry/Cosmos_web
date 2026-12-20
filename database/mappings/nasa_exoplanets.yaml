@@ -1,0 +1,23 @@
+source_id: nasa_pscomppars
+provider: NASA Exoplanet Archive (IPAC/Caltech)
+table: pscomppars
+local_snapshot: data/Planetary Systems/PSCompPars_2026.12.19_23.36.22.csv
+primary_key: pl_name
+target_tables:
+  - planets
+  - stars
+  - object_aliases
+mappings:
+  pl_name: { target: planets.name, transform: strip_text, required: true }
+  hostname: { target: planets.host_star, transform: strip_text, required: true }
+  pl_rade: { target: planets.radius_earth, unit: R_earth, transform: safe_float }
+  pl_bmasse: { target: planets.mass_earth, unit: M_earth, transform: safe_float, provenance_column: pl_bmassprov }
+  pl_orbper: { target: planets.orbital_period_days, unit: days, transform: safe_float }
+  pl_eqt: { target: planets.equilibrium_temp_k, unit: K, transform: safe_float }
+  pl_insol: { target: planets.stellar_flux, unit: S_earth, transform: safe_float }
+  pl_trandep: { target: payload_json.pl_trandep, unit: percent, normalize_to: fraction_divide_by_100 }
+  st_lum: { target: payload_json.st_lum, unit: log10_L_sun, normalize_to: pow10_linear_L_sun }
+  st_met: { target: stars.st_met_dex, unit: dex, allow_negative: true }
+  ra: { target: stars.ra_deg, unit: deg, range: [0, 360] }
+  dec: { target: stars.dec_deg, unit: deg, range: [-90, 90] }
+excluded_policy: Preserve full uncertainty/provenance columns in payload_json without inventing missing values.

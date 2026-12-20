@@ -1,0 +1,59 @@
+{
+  "generated_at_utc": "2026-12-20T08:51:51.604504+00:00",
+  "all_passed": false,
+  "checks": {
+    "views": {
+      "passed": true,
+      "missing": [],
+      "row_counts": {
+        "v_exoplanet_catalog": 6505,
+        "v_catalog_completeness": 1,
+        "v_atmospheric_coverage": 3,
+        "v_molecular_evidence_summary": 5,
+        "v_solar_system_summary": 4,
+        "v_data_freshness": 17,
+        "v_tess_disposition_summary": 7
+      }
+    },
+    "indexes": {
+      "passed": true,
+      "missing": []
+    },
+    "sqlite_health": {
+      "passed": false,
+      "foreign_keys_pragma": 1,
+      "journal_mode": "wal",
+      "integrity_check": "ok",
+      "foreign_key_violations": 4
+    },
+    "uniqueness": {
+      "passed": true,
+      "duplicate_planets": 0,
+      "duplicate_stars": 0,
+      "duplicate_toi": 0
+    },
+    "reference_seeds": {
+      "passed": true,
+      "counts": {
+        "detection_methods": 6,
+        "molecules": 11,
+        "dataset_versions": 12,
+        "ml_datasets": 3,
+        "model_versions": 10,
+        "solar_system_bodies": 25
+      }
+    },
+    "scientific_sanity": {
+      "passed": true,
+      "venus_sidereal_rotation_hours": -5832.5,
+      "venus_solar_day_hours": 2802.0
+    },
+    "backup_restore_test": {
+      "passed": true,
+      "integrity_check": "ok",
+      "restored_planets_count": 6505,
+      "restored_alembic_version": "a7d3e9f2c1b4",
+      "backup_bytes": 64876544
+    }
+  }
+}

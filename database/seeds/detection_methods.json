@@ -1,0 +1,44 @@
+[
+  {
+    "method_key": "transit",
+    "method_name": "Transit Photometry",
+    "description": "Detects periodic dips in stellar brightness as a planet crosses the host star's disk.",
+    "required_inputs": ["time", "flux"],
+    "is_supported": true
+  },
+  {
+    "method_key": "radial_velocity",
+    "method_name": "Radial Velocity",
+    "description": "Measures periodic Doppler shifts in stellar spectra induced by gravitational reflex motion (yields M sin i).",
+    "required_inputs": ["rv_time", "rv", "star_mass"],
+    "is_supported": true
+  },
+  {
+    "method_key": "microlensing",
+    "method_name": "Gravitational Microlensing",
+    "description": "Detects planetary perturbations in gravitational magnification light curves of background stars.",
+    "required_inputs": ["time", "magnitude_or_flux", "t0", "tE", "u0"],
+    "is_supported": true
+  },
+  {
+    "method_key": "astrometry",
+    "method_name": "Astrometry",
+    "description": "Measures precise sky-position wobble of a star relative to background reference frames (e.g., Gaia DR3).",
+    "required_inputs": ["epochs", "ra", "dec", "parallax", "covariance"],
+    "is_supported": false
+  },
+  {
+    "method_key": "direct_imaging",
+    "method_name": "Direct Imaging",
+    "description": "Resolves thermal or reflected light from exoplanets directly after starlight suppression/PSF subtraction.",
+    "required_inputs": ["image_array", "psf_model", "contrast"],
+    "is_supported": true
+  },
+  {
+    "method_key": "transit_timing",
+    "method_name": "Transit Timing Variations",
+    "description": "Identifies non-periodic deviations from linear transit ephemerides caused by gravitational interactions.",
+    "required_inputs": ["epochs", "observed_mid_transit_times", "uncertainties"],
+    "is_supported": false
+  }
+]

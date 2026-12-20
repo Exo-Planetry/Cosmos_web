@@ -30,6 +30,11 @@ DATABASE_URL = normalize_database_url(
     os.getenv("DATABASE_URL", f"sqlite:///{BASE_DIR / 'cosmos.db'}")
 )
 
+DB_POOL_SIZE = max(1, _int_env("DB_POOL_SIZE", 5))
+DB_MAX_OVERFLOW = max(0, _int_env("DB_MAX_OVERFLOW", 5))
+DB_POOL_TIMEOUT = max(5, _int_env("DB_POOL_TIMEOUT", 30))
+DB_POOL_RECYCLE = max(60, _int_env("DB_POOL_RECYCLE", 1800))
+
 _default_secret = "dev-only-insecure-secret-change-in-production"
 SECRET = os.getenv("COSMOS_SECRET", "").strip() or _default_secret
 if ENV == "production" and (SECRET == _default_secret or len(SECRET) < 32):

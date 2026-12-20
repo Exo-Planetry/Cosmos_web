@@ -1,0 +1,273 @@
+{
+  "metadata": {
+    "source": "NASA JPL Solar System Dynamics (ssd.jpl.nasa.gov/planets/phys_par.html, ssd.jpl.nasa.gov/sats/phys_par/) & NSSDC Planetary Fact Sheets",
+    "snapshot_date": "2026-12-20",
+    "units": {
+      "mass_kg": "kg",
+      "mass_earth": "M_earth",
+      "mean_radius_km": "km",
+      "radius_earth": "R_earth",
+      "density_g_cm3": "g/cm^3",
+      "surface_gravity_m_s2": "m/s^2",
+      "escape_velocity_km_s": "km/s",
+      "semi_major_axis_au": "AU",
+      "orbital_period_days": "days",
+      "sidereal_rotation_hours": "hours (negative = retrograde)",
+      "solar_day_hours": "hours",
+      "mean_temperature_k": "K"
+    },
+    "note": "Static physical & orbital reference snapshot. Time-dependent positions MUST be queried from JPL Horizons API."
+  },
+  "bodies": [
+    {
+      "body_id": "10", "name": "Sun", "body_type": "star", "parent_body_id": null, "jpl_horizons_id": "10",
+      "mass_earth": 332946.0, "radius_earth": 109.12, "mean_radius_km": 695700.0, "density_g_cm3": 1.408,
+      "surface_gravity_m_s2": 274.0, "escape_velocity_km_s": 617.7,
+      "semi_major_axis_au": 0.0, "orbital_period_days": null, "eccentricity": null,
+      "sidereal_rotation_hours": 609.12, "solar_day_hours": null, "mean_temperature_k": 5778.0, "known_moons_snapshot": 0,
+      "atmosphere": {"H2": 0.7346, "He": 0.2485, "O": 0.0077, "C": 0.0029},
+      "composition": "G2V main-sequence star; ionized hydrogen/helium plasma",
+      "reference_url": "https://science.nasa.gov/sun/facts/"
+    },
+    {
+      "body_id": "199", "name": "Mercury", "body_type": "planet", "parent_body_id": "10", "jpl_horizons_id": "199",
+      "mass_earth": 0.0553, "radius_earth": 0.3829, "mean_radius_km": 2439.7, "density_g_cm3": 5.429,
+      "surface_gravity_m_s2": 3.7, "escape_velocity_km_s": 4.25,
+      "semi_major_axis_au": 0.3871, "orbital_period_days": 87.969, "eccentricity": 0.2056,
+      "sidereal_rotation_hours": 1407.6, "solar_day_hours": 4222.6, "mean_temperature_k": 440.0, "known_moons_snapshot": 0,
+      "atmosphere": {"O2": 0.42, "Na": 0.29, "H2": 0.22, "He": 0.06},
+      "composition": "Terrestrial; large metallic iron core (~85% radius) and thin silicate mantle",
+      "reference_url": "https://science.nasa.gov/mercury/facts/"
+    },
+    {
+      "body_id": "299", "name": "Venus", "body_type": "planet", "parent_body_id": "10", "jpl_horizons_id": "299",
+      "mass_earth": 0.815, "radius_earth": 0.9499, "mean_radius_km": 6051.8, "density_g_cm3": 5.243,
+      "surface_gravity_m_s2": 8.87, "escape_velocity_km_s": 10.36,
+      "semi_major_axis_au": 0.7233, "orbital_period_days": 224.701, "eccentricity": 0.0067,
+      "sidereal_rotation_hours": -5832.5, "solar_day_hours": 2802.0, "mean_temperature_k": 737.0, "known_moons_snapshot": 0,
+      "atmosphere": {"CO2": 0.965, "N2": 0.035, "SO2": 0.00015},
+      "composition": "Terrestrial; iron-nickel core, silicate mantle, basaltic crust; dense runaway greenhouse atmosphere",
+      "reference_url": "https://science.nasa.gov/venus/facts/"
+    },
+    {
+      "body_id": "399", "name": "Earth", "body_type": "planet", "parent_body_id": "10", "jpl_horizons_id": "399",
+      "mass_earth": 1.0, "radius_earth": 1.0, "mean_radius_km": 6371.0, "density_g_cm3": 5.514,
+      "surface_gravity_m_s2": 9.807, "escape_velocity_km_s": 11.186,
+      "semi_major_axis_au": 1.0, "orbital_period_days": 365.256, "eccentricity": 0.0167,
+      "sidereal_rotation_hours": 23.9345, "solar_day_hours": 24.0, "mean_temperature_k": 288.0, "known_moons_snapshot": 1,
+      "atmosphere": {"N2": 0.7808, "O2": 0.2095, "Ar": 0.0093, "CO2": 0.00042},
+      "composition": "Terrestrial; iron-nickel core, silicate mantle/crust, global liquid water oceans",
+      "reference_url": "https://science.nasa.gov/earth/facts/"
+    },
+    {
+      "body_id": "499", "name": "Mars", "body_type": "planet", "parent_body_id": "10", "jpl_horizons_id": "499",
+      "mass_earth": 0.1074, "radius_earth": 0.532, "mean_radius_km": 3389.5, "density_g_cm3": 3.934,
+      "surface_gravity_m_s2": 3.721, "escape_velocity_km_s": 5.027,
+      "semi_major_axis_au": 1.5237, "orbital_period_days": 686.98, "eccentricity": 0.0934,
+      "sidereal_rotation_hours": 24.6229, "solar_day_hours": 24.6597, "mean_temperature_k": 210.0, "known_moons_snapshot": 2,
+      "atmosphere": {"CO2": 0.9532, "N2": 0.027, "Ar": 0.016, "O2": 0.0013},
+      "composition": "Terrestrial; iron-nickel-sulfur core, silicate mantle, iron-oxide-rich regolith",
+      "reference_url": "https://science.nasa.gov/mars/facts/"
+    },
+    {
+      "body_id": "599", "name": "Jupiter", "body_type": "planet", "parent_body_id": "10", "jpl_horizons_id": "599",
+      "mass_earth": 317.8, "radius_earth": 10.973, "mean_radius_km": 69911.0, "density_g_cm3": 1.326,
+      "surface_gravity_m_s2": 24.79, "escape_velocity_km_s": 59.5,
+      "semi_major_axis_au": 5.2044, "orbital_period_days": 4332.59, "eccentricity": 0.0489,
+      "sidereal_rotation_hours": 9.925, "solar_day_hours": 9.9259, "mean_temperature_k": 165.0, "known_moons_snapshot": 95,
+      "atmosphere": {"H2": 0.898, "He": 0.102, "CH4": 0.003, "NH3": 0.00026},
+      "composition": "Gas giant; molecular and liquid metallic hydrogen envelope around diffuse heavy-element core",
+      "reference_url": "https://science.nasa.gov/jupiter/facts/"
+    },
+    {
+      "body_id": "699", "name": "Saturn", "body_type": "planet", "parent_body_id": "10", "jpl_horizons_id": "699",
+      "mass_earth": 95.159, "radius_earth": 9.14, "mean_radius_km": 58232.0, "density_g_cm3": 0.687,
+      "surface_gravity_m_s2": 10.44, "escape_velocity_km_s": 35.5,
+      "semi_major_axis_au": 9.5826, "orbital_period_days": 10759.22, "eccentricity": 0.0565,
+      "sidereal_rotation_hours": 10.656, "solar_day_hours": 10.656, "mean_temperature_k": 134.0, "known_moons_snapshot": 146,
+      "atmosphere": {"H2": 0.963, "He": 0.0325, "CH4": 0.0045, "NH3": 0.000125},
+      "composition": "Gas giant; hydrogen/helium envelope, metallic hydrogen interior, extensive icy ring system",
+      "reference_url": "https://science.nasa.gov/saturn/facts/"
+    },
+    {
+      "body_id": "799", "name": "Uranus", "body_type": "planet", "parent_body_id": "10", "jpl_horizons_id": "799",
+      "mass_earth": 14.536, "radius_earth": 3.981, "mean_radius_km": 25362.0, "density_g_cm3": 1.27,
+      "surface_gravity_m_s2": 8.69, "escape_velocity_km_s": 21.3,
+      "semi_major_axis_au": 19.2184, "orbital_period_days": 30688.5, "eccentricity": 0.0457,
+      "sidereal_rotation_hours": -17.24, "solar_day_hours": 17.24, "mean_temperature_k": 76.0, "known_moons_snapshot": 28,
+      "atmosphere": {"H2": 0.825, "He": 0.152, "CH4": 0.023},
+      "composition": "Ice giant; water/ammonia/methane icy mantle over rocky core, H2/He/CH4 atmosphere",
+      "reference_url": "https://science.nasa.gov/uranus/facts/"
+    },
+    {
+      "body_id": "899", "name": "Neptune", "body_type": "planet", "parent_body_id": "10", "jpl_horizons_id": "899",
+      "mass_earth": 17.147, "radius_earth": 3.865, "mean_radius_km": 24622.0, "density_g_cm3": 1.638,
+      "surface_gravity_m_s2": 11.15, "escape_velocity_km_s": 23.5,
+      "semi_major_axis_au": 30.11, "orbital_period_days": 60195.0, "eccentricity": 0.0113,
+      "sidereal_rotation_hours": 16.11, "solar_day_hours": 16.11, "mean_temperature_k": 72.0, "known_moons_snapshot": 16,
+      "atmosphere": {"H2": 0.8, "He": 0.19, "CH4": 0.015},
+      "composition": "Ice giant; supercritical water/ammonia/methane mantle over silicate-iron core",
+      "reference_url": "https://science.nasa.gov/neptune/facts/"
+    },
+    {
+      "body_id": "999", "name": "Pluto", "body_type": "dwarf_planet", "parent_body_id": "10", "jpl_horizons_id": "999",
+      "mass_earth": 0.00218, "radius_earth": 0.186, "mean_radius_km": 1188.3, "density_g_cm3": 1.854,
+      "surface_gravity_m_s2": 0.62, "escape_velocity_km_s": 1.21,
+      "semi_major_axis_au": 39.482, "orbital_period_days": 90560.0, "eccentricity": 0.2488,
+      "sidereal_rotation_hours": -153.29, "solar_day_hours": 153.28, "mean_temperature_k": 44.0, "known_moons_snapshot": 5,
+      "atmosphere": {"N2": 0.99, "CH4": 0.005, "CO": 0.0005},
+      "composition": "Dwarf planet; rocky core with nitrogen, methane, and carbon monoxide surface ices",
+      "reference_url": "https://science.nasa.gov/dwarf-planets/pluto/facts/"
+    },
+    {
+      "body_id": "1", "name": "Ceres", "body_type": "dwarf_planet", "parent_body_id": "10", "jpl_horizons_id": "1;",
+      "mass_earth": 0.000157, "radius_earth": 0.0736, "mean_radius_km": 469.7, "density_g_cm3": 2.162,
+      "surface_gravity_m_s2": 0.28, "escape_velocity_km_s": 0.51,
+      "semi_major_axis_au": 2.769, "orbital_period_days": 1681.6, "eccentricity": 0.0758,
+      "sidereal_rotation_hours": 9.074, "solar_day_hours": 9.074, "mean_temperature_k": 168.0, "known_moons_snapshot": 0,
+      "atmosphere": {},
+      "composition": "Dwarf planet; hydrated clay/carbonate crust, icy mantle, rocky core",
+      "reference_url": "https://science.nasa.gov/dwarf-planets/ceres/facts/"
+    },
+    {
+      "body_id": "136199", "name": "Eris", "body_type": "dwarf_planet", "parent_body_id": "10", "jpl_horizons_id": "136199",
+      "mass_earth": 0.00278, "radius_earth": 0.1825, "mean_radius_km": 1163.0, "density_g_cm3": 2.43,
+      "surface_gravity_m_s2": 0.82, "escape_velocity_km_s": 1.38,
+      "semi_major_axis_au": 67.864, "orbital_period_days": 204199.0, "eccentricity": 0.436,
+      "sidereal_rotation_hours": 25.9, "solar_day_hours": null, "mean_temperature_k": 42.0, "known_moons_snapshot": 1,
+      "atmosphere": {},
+      "composition": "Dwarf planet; rocky interior with frozen methane/nitrogen veneer",
+      "reference_url": "https://science.nasa.gov/dwarf-planets/eris/"
+    },
+    {
+      "body_id": "301", "name": "Moon", "body_type": "moon", "parent_body_id": "399", "jpl_horizons_id": "301",
+      "mass_earth": 0.0123, "radius_earth": 0.2727, "mean_radius_km": 1737.4, "density_g_cm3": 3.344,
+      "surface_gravity_m_s2": 1.62, "escape_velocity_km_s": 2.38,
+      "semi_major_axis_au": 0.00257, "orbital_period_days": 27.322, "eccentricity": 0.0549,
+      "sidereal_rotation_hours": 655.72, "solar_day_hours": 708.73, "mean_temperature_k": 220.0, "known_moons_snapshot": 0,
+      "atmosphere": {},
+      "composition": "Silicate crust/mantle and small iron core; tidally locked to Earth",
+      "reference_url": "https://science.nasa.gov/moon/facts/"
+    },
+    {
+      "body_id": "501", "name": "Io", "body_type": "moon", "parent_body_id": "599", "jpl_horizons_id": "501",
+      "mass_earth": 0.01496, "radius_earth": 0.2859, "mean_radius_km": 1821.6, "density_g_cm3": 3.528,
+      "surface_gravity_m_s2": 1.796, "escape_velocity_km_s": 2.558,
+      "semi_major_axis_au": 0.00282, "orbital_period_days": 1.769, "eccentricity": 0.0041,
+      "sidereal_rotation_hours": 42.459, "solar_day_hours": null, "mean_temperature_k": 110.0, "known_moons_snapshot": 0,
+      "atmosphere": {"SO2": 0.9},
+      "composition": "Silicate rock/iron core; tidally heated volcanic sulfur-rich surface",
+      "reference_url": "https://science.nasa.gov/jupiter/jupiter-moons/io/facts/"
+    },
+    {
+      "body_id": "502", "name": "Europa", "body_type": "moon", "parent_body_id": "599", "jpl_horizons_id": "502",
+      "mass_earth": 0.00804, "radius_earth": 0.245, "mean_radius_km": 1560.8, "density_g_cm3": 3.013,
+      "surface_gravity_m_s2": 1.315, "escape_velocity_km_s": 2.025,
+      "semi_major_axis_au": 0.00449, "orbital_period_days": 3.551, "eccentricity": 0.009,
+      "sidereal_rotation_hours": 85.228, "solar_day_hours": null, "mean_temperature_k": 102.0, "known_moons_snapshot": 0,
+      "atmosphere": {"O2": 0.99},
+      "composition": "Silicate mantle, metallic core, water-ice shell above likely global subsurface saltwater ocean",
+      "reference_url": "https://science.nasa.gov/jupiter/jupiter-moons/europa/facts/"
+    },
+    {
+      "body_id": "503", "name": "Ganymede", "body_type": "moon", "parent_body_id": "599", "jpl_horizons_id": "503",
+      "mass_earth": 0.0248, "radius_earth": 0.413, "mean_radius_km": 2634.1, "density_g_cm3": 1.936,
+      "surface_gravity_m_s2": 1.428, "escape_velocity_km_s": 2.741,
+      "semi_major_axis_au": 0.00715, "orbital_period_days": 7.155, "eccentricity": 0.0013,
+      "sidereal_rotation_hours": 171.71, "solar_day_hours": null, "mean_temperature_k": 110.0, "known_moons_snapshot": 0,
+      "atmosphere": {"O2": 0.9},
+      "composition": "Largest moon in Solar System; iron core, silicate mantle, water-ice/subsurface ocean layers; intrinsic magnetosphere",
+      "reference_url": "https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/"
+    },
+    {
+      "body_id": "504", "name": "Callisto", "body_type": "moon", "parent_body_id": "599", "jpl_horizons_id": "504",
+      "mass_earth": 0.018, "radius_earth": 0.3783, "mean_radius_km": 2410.3, "density_g_cm3": 1.834,
+      "surface_gravity_m_s2": 1.235, "escape_velocity_km_s": 2.44,
+      "semi_major_axis_au": 0.01259, "orbital_period_days": 16.689, "eccentricity": 0.0074,
+      "sidereal_rotation_hours": 400.54, "solar_day_hours": null, "mean_temperature_k": 134.0, "known_moons_snapshot": 0,
+      "atmosphere": {"CO2": 0.9},
+      "composition": "Roughly equal parts rock and water ice; heavily cratered ancient crust",
+      "reference_url": "https://science.nasa.gov/jupiter/jupiter-moons/callisto/facts/"
+    },
+    {
+      "body_id": "606", "name": "Titan", "body_type": "moon", "parent_body_id": "699", "jpl_horizons_id": "606",
+      "mass_earth": 0.0225, "radius_earth": 0.404, "mean_radius_km": 2574.7, "density_g_cm3": 1.88,
+      "surface_gravity_m_s2": 1.352, "escape_velocity_km_s": 2.639,
+      "semi_major_axis_au": 0.00817, "orbital_period_days": 15.945, "eccentricity": 0.0288,
+      "sidereal_rotation_hours": 382.68, "solar_day_hours": null, "mean_temperature_k": 94.0, "known_moons_snapshot": 0,
+      "atmosphere": {"N2": 0.95, "CH4": 0.049, "H2": 0.001},
+      "composition": "Rocky core, water-ice shell, subsurface ocean, dense nitrogen-methane atmosphere and surface hydrocarbon lakes",
+      "reference_url": "https://science.nasa.gov/saturn/moons/titan/facts/"
+    },
+    {
+      "body_id": "602", "name": "Enceladus", "body_type": "moon", "parent_body_id": "699", "jpl_horizons_id": "602",
+      "mass_earth": 0.000018, "radius_earth": 0.0396, "mean_radius_km": 252.1, "density_g_cm3": 1.609,
+      "surface_gravity_m_s2": 0.113, "escape_velocity_km_s": 0.239,
+      "semi_major_axis_au": 0.00159, "orbital_period_days": 1.37, "eccentricity": 0.0047,
+      "sidereal_rotation_hours": 32.88, "solar_day_hours": null, "mean_temperature_k": 75.0, "known_moons_snapshot": 0,
+      "atmosphere": {"H2O": 0.91, "N2": 0.04, "CO2": 0.032, "CH4": 0.017},
+      "composition": "Icy crust overlying global subsurface liquid water ocean with active cryovolcanic plumes",
+      "reference_url": "https://science.nasa.gov/saturn/moons/enceladus/facts/"
+    },
+    {
+      "body_id": "801", "name": "Triton", "body_type": "moon", "parent_body_id": "899", "jpl_horizons_id": "801",
+      "mass_earth": 0.00359, "radius_earth": 0.2124, "mean_radius_km": 1353.4, "density_g_cm3": 2.061,
+      "surface_gravity_m_s2": 0.779, "escape_velocity_km_s": 1.455,
+      "semi_major_axis_au": 0.00237, "orbital_period_days": -5.877, "eccentricity": 0.000016,
+      "sidereal_rotation_hours": -141.05, "solar_day_hours": null, "mean_temperature_k": 38.0, "known_moons_snapshot": 0,
+      "atmosphere": {"N2": 0.999, "CH4": 0.0002},
+      "composition": "Captured Kuiper Belt object in retrograde orbit; rocky core and frozen nitrogen/water-ice mantle",
+      "reference_url": "https://science.nasa.gov/neptune/moons/triton/facts/"
+    },
+    {
+      "body_id": "901", "name": "Charon", "body_type": "moon", "parent_body_id": "999", "jpl_horizons_id": "901",
+      "mass_earth": 0.000266, "radius_earth": 0.0951, "mean_radius_km": 606.0, "density_g_cm3": 1.702,
+      "surface_gravity_m_s2": 0.288, "escape_velocity_km_s": 0.59,
+      "semi_major_axis_au": 0.000131, "orbital_period_days": 6.387, "eccentricity": 0.0002,
+      "sidereal_rotation_hours": 153.29, "solar_day_hours": null, "mean_temperature_k": 53.0, "known_moons_snapshot": 0,
+      "atmosphere": {},
+      "composition": "Water-ice crust over rocky core; mutually tidally locked with Pluto",
+      "reference_url": "https://science.nasa.gov/dwarf-planets/pluto/moons/charon/"
+    },
+    {
+      "body_id": "401", "name": "Phobos", "body_type": "moon", "parent_body_id": "499", "jpl_horizons_id": "401",
+      "mass_earth": 1.78e-9, "radius_earth": 0.00177, "mean_radius_km": 11.27, "density_g_cm3": 1.876,
+      "surface_gravity_m_s2": 0.0057, "escape_velocity_km_s": 0.0114,
+      "semi_major_axis_au": 0.0000627, "orbital_period_days": 0.3189, "eccentricity": 0.0151,
+      "sidereal_rotation_hours": 7.654, "solar_day_hours": null, "mean_temperature_k": 233.0, "known_moons_snapshot": 0,
+      "atmosphere": {},
+      "composition": "Low-albedo carbonaceous chondrite-like porous rubble pile",
+      "reference_url": "https://science.nasa.gov/mars/moons/phobos/"
+    },
+    {
+      "body_id": "402", "name": "Deimos", "body_type": "moon", "parent_body_id": "499", "jpl_horizons_id": "402",
+      "mass_earth": 2.47e-10, "radius_earth": 0.00097, "mean_radius_km": 6.2, "density_g_cm3": 1.471,
+      "surface_gravity_m_s2": 0.003, "escape_velocity_km_s": 0.0056,
+      "semi_major_axis_au": 0.000157, "orbital_period_days": 1.263, "eccentricity": 0.0003,
+      "sidereal_rotation_hours": 30.31, "solar_day_hours": null, "mean_temperature_k": 233.0, "known_moons_snapshot": 0,
+      "atmosphere": {},
+      "composition": "Dark C/D-type asteroid-like carbonaceous rock",
+      "reference_url": "https://science.nasa.gov/mars/moons/deimos/"
+    },
+    {
+      "body_id": "703", "name": "Titania", "body_type": "moon", "parent_body_id": "799", "jpl_horizons_id": "703",
+      "mass_earth": 0.00059, "radius_earth": 0.1238, "mean_radius_km": 788.4, "density_g_cm3": 1.711,
+      "surface_gravity_m_s2": 0.379, "escape_velocity_km_s": 0.773,
+      "semi_major_axis_au": 0.00291, "orbital_period_days": 8.706, "eccentricity": 0.0011,
+      "sidereal_rotation_hours": 208.94, "solar_day_hours": null, "mean_temperature_k": 70.0, "known_moons_snapshot": 0,
+      "atmosphere": {},
+      "composition": "Equal parts water ice and silicate rock; largest moon of Uranus",
+      "reference_url": "https://science.nasa.gov/uranus/moons/titania/"
+    },
+    {
+      "body_id": "704", "name": "Oberon", "body_type": "moon", "parent_body_id": "799", "jpl_horizons_id": "704",
+      "mass_earth": 0.000505, "radius_earth": 0.1195, "mean_radius_km": 761.4, "density_g_cm3": 1.63,
+      "surface_gravity_m_s2": 0.346, "escape_velocity_km_s": 0.727,
+      "semi_major_axis_au": 0.0039, "orbital_period_days": 13.463, "eccentricity": 0.0014,
+      "sidereal_rotation_hours": 323.11, "solar_day_hours": null, "mean_temperature_k": 75.0, "known_moons_snapshot": 0,
+      "atmosphere": {},
+      "composition": "Water ice and silicate rock; outermost major moon of Uranus",
+      "reference_url": "https://science.nasa.gov/uranus/moons/oberon/"
+    }
+  ]
+}

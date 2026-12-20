@@ -3,13 +3,15 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from sqlalchemy import text
 from app.api.archive_routes import archive_router
+from app.api.data_routes import data_router
 from app.api.routes import router
 from app.api.space_routes import space_router
 from app.core.config import APP_VERSION, CORS_ORIGINS
-from app.db.database import init_db
+from app.db.database import engine, init_db
 from app.db.seed import seed_reference
 
 logger = logging.getLogger(__name__)
@@ -49,6 +51,25 @@ app.add_middleware(
 app.include_router(router)
 app.include_router(space_router)
 app.include_router(archive_router)
+app.include_router(data_router)
+
+
+@app.get("/health/live", tags=["Health"])
+async def health_live():
+    return {"status": "alive", "version": APP_VERSION}
+
+
+@app.get("/health/ready", tags=["Health"])
+async def health_ready():
+    try:
+        with engine.connect() as conn:
+            conn.execute(text("SELECT 1"))
+        return {"status": "ready", "database": "connected", "version": APP_VERSION}
+    except Exception:
+        return JSONResponse(
+            status_code=503,
+            content={"status": "not_ready", "database": "unavailable", "version": APP_VERSION},
+        )
 
 # Serve static built files from React frontend
 frontend_dist = (BASE_DIR / "frontend" / "dist").resolve()

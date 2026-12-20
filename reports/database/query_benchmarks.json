@@ -1,0 +1,121 @@
+{
+  "planets_page_50": {
+    "before_ms": 0.3706,
+    "after_ms": 0.1236,
+    "speedup_x": 3.0,
+    "before_plan": [
+      "(8, 0, 0, 'SCAN planets USING INDEX ix_planets_name')"
+    ],
+    "after_plan": [
+      "(8, 0, 0, 'SCAN planets USING INDEX ix_planets_name')"
+    ]
+  },
+  "planets_search_kepler": {
+    "before_ms": 0.5674,
+    "after_ms": 0.3327,
+    "speedup_x": 1.71,
+    "before_plan": [
+      "(5, 0, 0, 'SCAN planets USING INDEX ix_planets_name')"
+    ],
+    "after_plan": [
+      "(5, 0, 0, 'SCAN planets USING INDEX ix_planets_name')"
+    ]
+  },
+  "planets_habitable_temp": {
+    "before_ms": 9.4052,
+    "after_ms": 0.1134,
+    "speedup_x": 82.94,
+    "before_plan": [
+      "(3, 0, 0, 'SCAN planets')"
+    ],
+    "after_plan": [
+      "(4, 0, 0, 'SEARCH planets USING INDEX ix_planets_eqt_flux (equilibrium_temp_k>? AND equilibrium_temp_k<?)')"
+    ]
+  },
+  "planets_by_host": {
+    "before_ms": 27.3748,
+    "after_ms": 0.0582,
+    "speedup_x": 470.36,
+    "before_plan": [
+      "(2, 0, 0, 'SCAN planets')"
+    ],
+    "after_plan": [
+      "(3, 0, 0, 'SEARCH planets USING INDEX ix_planets_host_star (host_star=?)')"
+    ]
+  },
+  "stars_top_multiplanet": {
+    "before_ms": 0.3494,
+    "after_ms": 0.1169,
+    "speedup_x": 2.99,
+    "before_plan": [
+      "(5, 0, 0, 'SCAN stars USING INDEX ix_stars_sy_pnum')"
+    ],
+    "after_plan": [
+      "(5, 0, 0, 'SCAN stars USING INDEX ix_stars_sy_pnum')"
+    ]
+  },
+  "alias_lookup_kepler22": {
+    "before_ms": 0.3575,
+    "after_ms": 0.0609,
+    "speedup_x": 5.87,
+    "before_plan": [
+      "(4, 0, 0, 'MULTI-INDEX OR')",
+      "(5, 4, 0, 'INDEX 1')",
+      "(11, 5, 0, 'SEARCH object_aliases USING INDEX ix_object_aliases_external_id (external_id=?)')",
+      "(16, 4, 0, 'INDEX 2')",
+      "(22, 16, 0, 'SEARCH object_aliases USING INDEX ix_object_aliases_canonical_name (canonical_name=?)')"
+    ],
+    "after_plan": [
+      "(4, 0, 0, 'MULTI-INDEX OR')",
+      "(5, 4, 0, 'INDEX 1')",
+      "(11, 5, 0, 'SEARCH object_aliases USING INDEX ix_object_aliases_external_id (external_id=?)')",
+      "(16, 4, 0, 'INDEX 2')",
+      "(22, 16, 0, 'SEARCH object_aliases USING INDEX ix_object_aliases_canon_sys (canonical_name=?)')"
+    ]
+  },
+  "tess_top_esi": {
+    "before_ms": 3.9237,
+    "after_ms": 0.1167,
+    "speedup_x": 33.62,
+    "before_plan": [
+      "(5, 0, 0, 'SEARCH tess_candidates USING INDEX ix_tess_candidates_disposition (disposition=?)')",
+      "(24, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')"
+    ],
+    "after_plan": [
+      "(5, 0, 0, 'SEARCH tess_candidates USING INDEX ix_tess_disp_esi (disposition=?)')"
+    ]
+  },
+  "spectra_by_planet": {
+    "before_ms": 0.4932,
+    "after_ms": 0.2301,
+    "speedup_x": 2.14,
+    "before_plan": [
+      "(2, 0, 0, 'SCAN atmospheric_spectra')"
+    ],
+    "after_plan": [
+      "(2, 0, 0, 'SCAN atmospheric_spectra')"
+    ]
+  },
+  "solar_moons_jupiter": {
+    "before_ms": 0.3092,
+    "after_ms": 0.0552,
+    "speedup_x": 5.6,
+    "before_plan": [
+      "(3, 0, 0, 'SEARCH solar_system_bodies USING INDEX ix_solar_system_bodies_parent_body_id (parent_body_id=?)')"
+    ],
+    "after_plan": [
+      "(3, 0, 0, 'SEARCH solar_system_bodies USING INDEX ix_solar_system_bodies_parent_body_id (parent_body_id=?)')"
+    ]
+  },
+  "completeness_agg": {
+    "before_ms": 33.1261,
+    "after_ms": 22.8633,
+    "speedup_x": 1.45,
+    "before_plan": [
+      "(3, 0, 0, 'SCAN planets')"
+    ],
+    "after_plan": [
+      "(3, 0, 0, 'SCAN planets')"
+    ]
+  }
+}

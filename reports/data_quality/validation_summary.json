@@ -1,0 +1,286 @@
+{
+  "nasa_pscomppars": {
+    "status": "ok",
+    "cleaning": {
+      "rows_input": 6488,
+      "cols_input": 84,
+      "rows_output": 6488,
+      "cols_output": 84,
+      "inf_values_replaced_with_null": 0,
+      "exact_duplicates_removed": 0,
+      "missing_cells_total": 72168,
+      "missing_pct": 13.24
+    },
+    "validation": {
+      "dataset_name": "nasa_pscomppars",
+      "passed": true,
+      "rows_total": 6488,
+      "rows_valid": 6488,
+      "rows_quarantined": 0,
+      "rows_flagged": 2,
+      "schema_errors": [],
+      "quality_checks": {
+        "flag:extreme_stellar_flux_gt_1e5": 2
+      },
+      "quarantine_path": null,
+      "validated_at_utc": "2026-12-20T08:44:29.566459+00:00"
+    }
+  },
+  "nasa_stellarhosts": {
+    "status": "ok",
+    "cleaning": {
+      "rows_input": 48196,
+      "cols_input": 44,
+      "rows_output": 41466,
+      "cols_output": 44,
+      "inf_values_replaced_with_null": 0,
+      "exact_duplicates_removed": 6730,
+      "missing_cells_total": 384623,
+      "missing_pct": 21.08
+    },
+    "validation": {
+      "dataset_name": "nasa_stellarhosts",
+      "passed": true,
+      "rows_total": 41466,
+      "rows_valid": 41466,
+      "rows_quarantined": 0,
+      "rows_flagged": 0,
+      "schema_errors": [],
+      "quality_checks": {},
+      "quarantine_path": null,
+      "validated_at_utc": "2026-12-20T08:44:30.785183+00:00"
+    }
+  },
+  "nasa_kepler_koi": {
+    "status": "ok",
+    "cleaning": {
+      "rows_input": 9564,
+      "cols_input": 49,
+      "rows_output": 9564,
+      "cols_output": 49,
+      "inf_values_replaced_with_null": 0,
+      "exact_duplicates_removed": 0,
+      "missing_cells_total": 40103,
+      "missing_pct": 8.56
+    },
+    "validation": {
+      "dataset_name": "nasa_kepler_koi",
+      "passed": true,
+      "rows_total": 9564,
+      "rows_valid": 9564,
+      "rows_quarantined": 0,
+      "rows_flagged": 0,
+      "schema_errors": [],
+      "quality_checks": {},
+      "quarantine_path": null,
+      "validated_at_utc": "2026-12-20T08:44:30.981609+00:00"
+    }
+  },
+  "nasa_kepler_conf_names": {
+    "status": "ok",
+    "cleaning": {
+      "rows_input": 2817,
+      "cols_input": 4,
+      "rows_output": 2817,
+      "cols_output": 4,
+      "inf_values_replaced_with_null": 0,
+      "exact_duplicates_removed": 0,
+      "missing_cells_total": 72,
+      "missing_pct": 0.64
+    },
+    "validation": {
+      "dataset_name": "nasa_kepler_conf_names",
+      "passed": true,
+      "rows_total": 2817,
+      "rows_valid": 2817,
+      "rows_quarantined": 0,
+      "rows_flagged": 0,
+      "schema_errors": [],
+      "quality_checks": {},
+      "quarantine_path": null,
+      "validated_at_utc": "2026-12-20T08:44:31.004297+00:00"
+    }
+  },
+  "nasa_k2_conf_names": {
+    "status": "ok",
+    "cleaning": {
+      "rows_input": 584,
+      "cols_input": 3,
+      "rows_output": 584,
+      "cols_output": 3,
+      "inf_values_replaced_with_null": 0,
+      "exact_duplicates_removed": 0,
+      "missing_cells_total": 1,
+      "missing_pct": 0.06
+    },
+    "validation": {
+      "dataset_name": "nasa_k2_conf_names",
+      "passed": true,
+      "rows_total": 584,
+      "rows_valid": 584,
+      "rows_quarantined": 0,
+      "rows_flagged": 0,
+      "schema_errors": [],
+      "quality_checks": {},
+      "quarantine_path": null,
+      "validated_at_utc": "2026-12-20T08:44:31.014802+00:00"
+    }
+  },
+  "nasa_tess_toi": {
+    "status": "ok",
+    "cleaning": {
+      "rows_input": 8183,
+      "cols_input": 65,
+      "rows_output": 8183,
+      "cols_output": 65,
+      "inf_values_replaced_with_null": 0,
+      "exact_duplicates_removed": 0,
+      "missing_cells_total": 68486,
+      "missing_pct": 12.88
+    },
+    "validation": {
+      "dataset_name": "nasa_tess_toi",
+      "passed": true,
+      "rows_total": 8183,
+      "rows_valid": 8183,
+      "rows_quarantined": 0,
+      "rows_flagged": 23,
+      "schema_errors": [],
+      "quality_checks": {
+        "flag:extreme_stellar_flux_gt_1e5": 23
+      },
+      "quarantine_path": null,
+      "validated_at_utc": "2026-12-20T08:44:31.229481+00:00"
+    }
+  },
+  "nasa_microlensing": {
+    "status": "ok",
+    "cleaning": {
+      "rows_input": 927,
+      "cols_input": 75,
+      "rows_output": 927,
+      "cols_output": 75,
+      "inf_values_replaced_with_null": 0,
+      "exact_duplicates_removed": 0,
+      "missing_cells_total": 15831,
+      "missing_pct": 22.77
+    },
+    "validation": {
+      "dataset_name": "nasa_microlensing",
+      "passed": true,
+      "rows_total": 927,
+      "rows_valid": 927,
+      "rows_quarantined": 0,
+      "rows_flagged": 0,
+      "schema_errors": [],
+      "quality_checks": {},
+      "quarantine_path": null,
+      "validated_at_utc": "2026-12-20T08:44:31.276504+00:00"
+    }
+  },
+  "nasa_direct_imaging": {
+    "status": "ok",
+    "cleaning": {
+      "rows_input": 49,
+      "cols_input": 101,
+      "rows_output": 49,
+      "cols_output": 101,
+      "inf_values_replaced_with_null": 0,
+      "exact_duplicates_removed": 0,
+      "missing_cells_total": 1774,
+      "missing_pct": 35.85
+    },
+    "validation": {
+      "dataset_name": "nasa_direct_imaging",
+      "passed": true,
+      "rows_total": 49,
+      "rows_valid": 49,
+      "rows_quarantined": 0,
+      "rows_flagged": 0,
+      "schema_errors": [],
+      "quality_checks": {},
+      "quarantine_path": null,
+      "validated_at_utc": "2026-12-20T08:44:31.313770+00:00"
+    }
+  },
+  "phl_hwc": {
+    "status": "ok",
+    "cleaning": {
+      "rows_input": 5599,
+      "cols_input": 118,
+      "rows_output": 5599,
+      "cols_output": 118,
+      "inf_values_replaced_with_null": 0,
+      "exact_duplicates_removed": 0,
+      "missing_cells_total": 83981,
+      "missing_pct": 12.71
+    },
+    "validation": {
+      "dataset_name": "phl_hwc",
+      "passed": true,
+      "rows_total": 5599,
+      "rows_valid": 5599,
+      "rows_quarantined": 0,
+      "rows_flagged": 0,
+      "schema_errors": [],
+      "quality_checks": {},
+      "quarantine_path": null,
+      "validated_at_utc": "2026-12-20T08:44:31.631580+00:00"
+    }
+  },
+  "nasa_atmospheres_spectra": {
+    "status": "ok",
+    "cleaning": {
+      "rows_input": 1898,
+      "cols_input": 11,
+      "rows_output": 1889,
+      "cols_output": 11,
+      "inf_values_replaced_with_null": 0,
+      "exact_duplicates_removed": 9,
+      "missing_cells_total": 2304,
+      "missing_pct": 11.09
+    },
+    "validation": {
+      "dataset_name": "nasa_atmospheres_spectra",
+      "passed": true,
+      "rows_total": 1889,
+      "rows_valid": 1889,
+      "rows_quarantined": 0,
+      "rows_flagged": 0,
+      "schema_errors": [],
+      "quality_checks": {},
+      "quarantine_path": null,
+      "validated_at_utc": "2026-12-20T08:44:31.666551+00:00"
+    }
+  },
+  "nasa_jwst_obs_summary": {
+    "status": "ok",
+    "cleaning": {
+      "rows_input": 764,
+      "cols_input": 37,
+      "rows_output": 744,
+      "cols_output": 37,
+      "inf_values_replaced_with_null": 0,
+      "exact_duplicates_removed": 20,
+      "missing_cells_total": 771,
+      "missing_pct": 2.8
+    },
+    "validation": {
+      "dataset_name": "nasa_jwst_obs_summary",
+      "passed": true,
+      "rows_total": 744,
+      "rows_valid": 744,
+      "rows_quarantined": 0,
+      "rows_flagged": 0,
+      "schema_errors": [],
+      "quality_checks": {},
+      "quarantine_path": null,
+      "validated_at_utc": "2026-12-20T08:44:31.709319+00:00"
+    }
+  },
+  "jpl_solar_system_reference": {
+    "status": "present_non_csv",
+    "path": "pipelines/config/solar_system_reference.json",
+    "size_bytes": 19164
+  }
+}

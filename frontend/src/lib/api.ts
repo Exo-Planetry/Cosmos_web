@@ -35,9 +35,14 @@ export function setStoredToken(token: string | null): void {
   }
 }
 
-export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const headers = new Headers(init.headers);
-  if (init.body && !(init.body instanceof FormData) && !headers.has('Content-Type')) {
+export interface ApiFetchOptions extends RequestInit {
+  timeoutMs?: number;
+}
+
+export async function apiFetch<T>(path: string, init: ApiFetchOptions = {}): Promise<T> {
+  const { timeoutMs = 20000, signal: callerSignal, ...rest } = init;
+  const headers = new Headers(rest.headers);
+  if (rest.body && !(rest.body instanceof FormData) && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
   }
   const token = getStoredToken();
@@ -45,7 +50,37 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
     headers.set('Authorization', `Bearer ${token}`);
   }
 
-  const res = await fetch(apiUrl(path), { ...init, headers });
+  const controller = new AbortController();
+  let timedOut = false;
+  const timer =
+    timeoutMs > 0
+      ? setTimeout(() => {
+          timedOut = true;
+          controller.abort();
+        }, timeoutMs)
+      : null;
+
+  const onCallerAbort = () => controller.abort();
+  if (callerSignal) {
+    if (callerSignal.aborted) {
+      controller.abort();
+    } else {
+      callerSignal.addEventListener('abort', onCallerAbort, { once: true });
+    }
+  }
+
+  let res: Response;
+  try {
+    res = await fetch(apiUrl(path), { ...rest, headers, signal: controller.signal });
+  } catch (err) {
+    if (timedOut) {
+      throw new ApiError('Request timed out. Please retry.', 408);
+    }
+    throw err;
+  } finally {
+    if (timer) clearTimeout(timer);
+    if (callerSignal) callerSignal.removeEventListener('abort', onCallerAbort);
+  }
   const contentType = res.headers.get('content-type') || '';
   const isJson = contentType.includes('application/json');
 

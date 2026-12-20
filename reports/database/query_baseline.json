@@ -1,0 +1,101 @@
+{
+  "generated_at_utc": "2026-12-20T08:49:40.608580+00:00",
+  "label": "baseline",
+  "queries": {
+    "planets_page_50": {
+      "rows_returned": 50,
+      "median_ms": 0.3706,
+      "min_ms": 0.3459,
+      "max_ms": 0.555,
+      "query_plan": [
+        "(8, 0, 0, 'SCAN planets USING INDEX ix_planets_name')"
+      ]
+    },
+    "planets_search_kepler": {
+      "rows_returned": 50,
+      "median_ms": 0.5674,
+      "min_ms": 0.5596,
+      "max_ms": 0.6699,
+      "query_plan": [
+        "(5, 0, 0, 'SCAN planets USING INDEX ix_planets_name')"
+      ]
+    },
+    "planets_habitable_temp": {
+      "rows_returned": 50,
+      "median_ms": 9.4052,
+      "min_ms": 7.8226,
+      "max_ms": 11.4677,
+      "query_plan": [
+        "(3, 0, 0, 'SCAN planets')"
+      ]
+    },
+    "planets_by_host": {
+      "rows_returned": 7,
+      "median_ms": 27.3748,
+      "min_ms": 25.7201,
+      "max_ms": 29.1764,
+      "query_plan": [
+        "(2, 0, 0, 'SCAN planets')"
+      ]
+    },
+    "stars_top_multiplanet": {
+      "rows_returned": 50,
+      "median_ms": 0.3494,
+      "min_ms": 0.3189,
+      "max_ms": 0.4281,
+      "query_plan": [
+        "(5, 0, 0, 'SCAN stars USING INDEX ix_stars_sy_pnum')"
+      ]
+    },
+    "alias_lookup_kepler22": {
+      "rows_returned": 5,
+      "median_ms": 0.3575,
+      "min_ms": 0.2971,
+      "max_ms": 0.4794,
+      "query_plan": [
+        "(4, 0, 0, 'MULTI-INDEX OR')",
+        "(5, 4, 0, 'INDEX 1')",
+        "(11, 5, 0, 'SEARCH object_aliases USING INDEX ix_object_aliases_external_id (external_id=?)')",
+        "(16, 4, 0, 'INDEX 2')",
+        "(22, 16, 0, 'SEARCH object_aliases USING INDEX ix_object_aliases_canonical_name (canonical_name=?)')"
+      ]
+    },
+    "tess_top_esi": {
+      "rows_returned": 50,
+      "median_ms": 3.9237,
+      "min_ms": 3.8532,
+      "max_ms": 4.1564,
+      "query_plan": [
+        "(5, 0, 0, 'SEARCH tess_candidates USING INDEX ix_tess_candidates_disposition (disposition=?)')",
+        "(24, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')"
+      ]
+    },
+    "spectra_by_planet": {
+      "rows_returned": 30,
+      "median_ms": 0.4932,
+      "min_ms": 0.4783,
+      "max_ms": 0.6165,
+      "query_plan": [
+        "(2, 0, 0, 'SCAN atmospheric_spectra')"
+      ]
+    },
+    "solar_moons_jupiter": {
+      "rows_returned": 4,
+      "median_ms": 0.3092,
+      "min_ms": 0.2715,
+      "max_ms": 0.3345,
+      "query_plan": [
+        "(3, 0, 0, 'SEARCH solar_system_bodies USING INDEX ix_solar_system_bodies_parent_body_id (parent_body_id=?)')"
+      ]
+    },
+    "completeness_agg": {
+      "rows_returned": 1,
+      "median_ms": 33.1261,
+      "min_ms": 27.9883,
+      "max_ms": 35.8167,
+      "query_plan": [
+        "(3, 0, 0, 'SCAN planets')"
+      ]
+    }
+  }
+}
