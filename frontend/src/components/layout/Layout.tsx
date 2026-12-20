@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router-dom';
+import BottomNav from './BottomNav';
 import Navbar from './Navbar';
 
 const Layout = () => {
@@ -11,9 +12,10 @@ const Layout = () => {
         Skip to main content
       </a>
       <Navbar />
-      <main id="main-content" className="flex-1 flex flex-col min-h-0">
+      <main id="main-content" className="flex-1 flex flex-col min-h-0 pb-24 lg:pb-0">
         <Outlet />
       </main>
+      <BottomNav />
     </div>
   );
 };

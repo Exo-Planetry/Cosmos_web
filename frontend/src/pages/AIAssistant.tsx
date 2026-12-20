@@ -16,6 +16,45 @@ interface RegistryModel {
   scientific_limitations?: string | null;
 }
 
+interface PredictResult {
+  status: string;
+  model_name: string;
+  task: string;
+  prediction: string;
+  probability_positive?: number | null;
+  decision_score?: number | null;
+  missing_features?: string[];
+  disclaimer: string;
+}
+
+const PREDICT_PRESETS = [
+  {
+    label: 'Kepler-22 b-like (KOI)',
+    model_name: 'kepler-koi-gradient-boosting',
+    features: {
+      koi_period: 289.86, koi_duration: 7.4, koi_depth: 492, koi_impact: 0.25,
+      koi_prad: 2.38, koi_teq: 262, koi_insol: 1.11, koi_model_snr: 35.0,
+      koi_steff: 5518, koi_slogg: 4.44, koi_srad: 0.98,
+    },
+  },
+  {
+    label: 'Earth-like Proxy (HWC)',
+    model_name: 'hwc-habitability-proxy-gb',
+    features: {
+      p_mass: 1.0, p_radius: 1.0, p_period: 365.25, p_semi_major_axis: 1.0,
+      p_eccentricity: 0.017, p_flux: 1.0, p_temp_equil: 255.0,
+      s_temperature: 5778, s_radius: 1.0, s_mass: 1.0, s_luminosity: 1.0, s_metallicity: 0.0,
+    },
+  },
+  {
+    label: 'Anomaly Check (Earth)',
+    model_name: 'catalog-anomaly-isolation-forest',
+    features: {
+      pl_rade: 1.0, pl_bmasse: 1.0, pl_orbper: 365.25, pl_eqt: 255.0, pl_insol: 1.0, st_teff: 5778,
+    },
+  },
+];
+
 interface ChatMessage {
   id: string;
   role: 'assistant' | 'user';
@@ -47,6 +86,10 @@ const AIAssistant = () => {
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [models, setModels] = useState<RegistryModel[]>([]);
+  const [modelsError, setModelsError] = useState('');
+  const [predicting, setPredicting] = useState<string | null>(null);
+  const [predictResult, setPredictResult] = useState<PredictResult | null>(null);
+  const [predictError, setPredictError] = useState('');
   const [activeTab, setActiveTab] = useState<'assistant' | 'models'>('assistant');
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -54,10 +97,33 @@ const AIAssistant = () => {
   useEffect(() => {
     const controller = new AbortController();
     apiFetch<{ data?: RegistryModel[] }>('/api/v1/ml/models', { signal: controller.signal })
-      .then((res) => setModels(res.data || []))
-      .catch(() => {});
+      .then((res) => {
+        setModels(res.data || []);
+        setModelsError('');
+      })
+      .catch((err) => {
+        if (err instanceof DOMException && err.name === 'AbortError') return;
+        setModelsError(err instanceof Error ? err.message : 'Unable to load model registry.');
+      });
     return () => controller.abort();
   }, []);
+
+  const runPresetPredict = async (preset: (typeof PREDICT_PRESETS)[number]) => {
+    setPredicting(preset.label);
+    setPredictError('');
+    setPredictResult(null);
+    try {
+      const res = await apiFetch<PredictResult>('/api/v1/ml/predict', {
+        method: 'POST',
+        body: JSON.stringify({ model_name: preset.model_name, features: preset.features }),
+      });
+      setPredictResult(res);
+    } catch (err) {
+      setPredictError(err instanceof Error ? err.message : 'Prediction failed.');
+    } finally {
+      setPredicting(null);
+    }
+  };
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -177,10 +243,59 @@ const AIAssistant = () => {
         </header>
 
         {activeTab === 'models' ? (
-          <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+          <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
             <p className="text-xs text-muted-foreground">
               Only <strong>approved</strong> and <strong>validated</strong> baseline models serve live scoring. Deep learning architectures remain marked <strong>research</strong> until trained on labeled FITS/spectral datasets.
             </p>
+
+            {/* Interactive Prediction Panel */}
+            <div className="rounded-xl border border-blue-500/25 bg-blue-500/5 p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-sm font-semibold text-foreground">Run Live Model Prediction</h2>
+                <span className="text-[11px] text-muted-foreground">POST /api/v1/ml/predict</span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {PREDICT_PRESETS.map((preset) => (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    disabled={predicting !== null}
+                    onClick={() => runPresetPredict(preset)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-600 hover:bg-blue-700 text-white disabled:opacity-50 transition-colors"
+                  >
+                    {predicting === preset.label && <Loader2 className="h-3 w-3 animate-spin" />}
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+              {predictError && (
+                <p role="alert" className="text-xs text-red-600 dark:text-red-400">
+                  {predictError}
+                </p>
+              )}
+              {predictResult && (
+                <div className="rounded-lg border border-border bg-card p-3.5 text-xs space-y-1.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-semibold text-foreground">{predictResult.model_name}</span>
+                    <SourceBadge status="validated" label={predictResult.prediction} />
+                  </div>
+                  {predictResult.probability_positive != null && (
+                    <p>Positive class probability: <strong>{(predictResult.probability_positive * 100).toFixed(1)}%</strong></p>
+                  )}
+                  {predictResult.decision_score != null && (
+                    <p>IsolationForest decision score: <strong>{predictResult.decision_score.toFixed(4)}</strong></p>
+                  )}
+                  <p className="text-[11px] text-muted-foreground">{predictResult.disclaimer}</p>
+                </div>
+              )}
+            </div>
+
+            {modelsError && (
+              <div role="alert" className="rounded-lg border border-red-500/25 bg-red-500/10 p-3 text-xs text-red-600 dark:text-red-400">
+                {modelsError}
+              </div>
+            )}
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {models.map((m) => {
                 const roc = m.evaluation_metrics?.roc_auc;

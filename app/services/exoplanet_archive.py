@@ -204,13 +204,64 @@ async def fetch_koi_cumulative(
                     "hz_class": classify_hz(insol, teq, steff),
                 }
             )
-        result = {"status": "Success", "source": "NASA Kepler KOI cumulative", "data": out}
+        result = {"status": "Success", "freshness": "fresh", "source": "NASA Kepler KOI cumulative", "data": out}
         return await asyncio.to_thread(_cache_set, key, "NASA TAP cumulative", result, 21600)
-    except Exception as exc:
+    except Exception:
         stale = await asyncio.to_thread(_cache_get_stale, key)
-        if stale:
+        if stale and stale.get("data"):
             return stale
-        return {"status": "Unavailable", "source": "NASA Kepler KOI cumulative", "data": [], "message": str(exc)}
+        return await asyncio.to_thread(_local_koi_fallback, disp, q_clean, safe_limit, safe_offset)
+
+
+def _local_koi_fallback(disp: str, q_clean: str, safe_limit: int, safe_offset: int) -> dict:
+    """Serve Kepler KOI table from local processed/raw CSV when NASA TAP is unreachable."""
+    candidates = [BASE_DIR / "data" / "processed" / "detection" / "kepler_koi_clean.csv"]
+    raw_dir = BASE_DIR / "data" / "Kepler"
+    if raw_dir.exists():
+        candidates.extend(sorted(raw_dir.glob("cumulative*.csv")))
+    src = next((p for p in candidates if p.exists()), None)
+    if src is None:
+        return {"status": "Unavailable", "freshness": "unavailable", "source": "NASA Kepler KOI cumulative", "data": []}
+
+    ql = q_clean.lower()
+    rows_out = []
+    with src.open("r", encoding="utf-8", errors="ignore", newline="") as f:
+        filtered_lines = (line for line in f if not line.startswith("#"))
+        for r in csv.DictReader(filtered_lines):
+            d_val = (r.get("koi_disposition") or "").strip().upper()
+            if disp in {"CONFIRMED", "CANDIDATE", "FALSE POSITIVE"} and d_val != disp:
+                continue
+            kepoi = r.get("kepoi_name") or ""
+            kepname = r.get("kepler_name") or ""
+            if ql and ql not in kepoi.lower() and ql not in kepname.lower():
+                continue
+            rade = _num(r.get("koi_prad"))
+            teq = _num(r.get("koi_teq"))
+            insol = _num(r.get("koi_insol"))
+            steff = _num(r.get("koi_steff")) or 5778.0
+            rows_out.append(
+                {
+                    "kepoi_name": kepoi,
+                    "kepler_name": kepname or None,
+                    "disposition": d_val or None,
+                    "koi_score": _num(r.get("koi_score")),
+                    "period_days": _num(r.get("koi_period")),
+                    "radius_earth": rade,
+                    "equilibrium_temp_k": teq,
+                    "stellar_flux": insol,
+                    "depth_ppm": _num(r.get("koi_depth")),
+                    "esi_score": compute_esi(rade, insol, teq, None),
+                    "hz_class": classify_hz(insol, teq, steff),
+                }
+            )
+    rows_out.sort(key=lambda x: (x["koi_score"] is None, -(x["koi_score"] or 0.0)))
+    return {
+        "status": "Success",
+        "freshness": "cached",
+        "source": f"Local Kepler KOI snapshot ({src.name})",
+        "total": len(rows_out),
+        "data": rows_out[safe_offset : safe_offset + safe_limit],
+    }
 
 
 async def fetch_stellar_hosts(
@@ -239,13 +290,48 @@ async def fetch_stellar_hosts(
     try:
         rows = await _fetch_json(TAP_URL, {"query": sql, "format": "json"}, timeout=25)
         sliced = rows[safe_offset : safe_offset + safe_limit]
-        result = {"status": "Success", "source": "NASA Exoplanet Archive (stellarhosts)", "data": sliced}
+        result = {"status": "Success", "freshness": "fresh", "source": "NASA Exoplanet Archive (stellarhosts)", "data": sliced}
         return await asyncio.to_thread(_cache_set, key, "NASA TAP stellarhosts", result, 21600)
-    except Exception as exc:
+    except Exception:
         stale = await asyncio.to_thread(_cache_get_stale, key)
-        if stale:
+        if stale and stale.get("data"):
             return stale
-        return {"status": "Unavailable", "source": "NASA Exoplanet Archive (stellarhosts)", "data": [], "message": str(exc)}
+        return await asyncio.to_thread(_local_hosts_fallback, q_clean, min_p, safe_limit, safe_offset)
+
+
+def _local_hosts_fallback(q_clean: str, min_p: int, safe_limit: int, safe_offset: int) -> dict:
+    """Serve Stellar Hosts table from local stars DB table when NASA TAP is unreachable."""
+    from app.db.models import Star
+
+    with SessionLocal() as db:
+        stmt = select(Star).where((Star.sy_pnum.is_(None)) | (Star.sy_pnum >= min_p))
+        if q_clean:
+            stmt = stmt.where(Star.hostname.ilike(f"%{q_clean}%"))
+        rows = db.scalars(
+            stmt.order_by(Star.sy_pnum.desc().nulls_last(), Star.hostname)
+            .offset(safe_offset)
+            .limit(safe_limit)
+        ).all()
+        data = [
+            {
+                "hostname": r.hostname,
+                "sy_pnum": r.sy_pnum,
+                "sy_snum": r.sy_snum,
+                "st_teff": r.st_teff_k,
+                "st_rad": r.st_rad_solar,
+                "st_mass": r.st_mass_solar,
+                "st_met": r.st_met_dex,
+                "st_logg": r.st_logg,
+                "sy_dist": r.sy_dist_pc,
+            }
+            for r in rows
+        ]
+    return {
+        "status": "Success" if data else "Unavailable",
+        "freshness": "cached",
+        "source": "Local COSMOS stars table (NASA TAP fallback)",
+        "data": data,
+    }
 
 
 async def fetch_planet_publications(pl_name: str) -> dict:

@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Optional
 
 from fastapi import APIRouter, HTTPException, Request
+from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 
 from app.core.limits import check_rate_limit
@@ -492,3 +493,134 @@ def v1_ml_models(request: Request):
     check_rate_limit(request)
     rows = MetadataRepository.model_versions()
     return {"status": "Success", "total": len(rows), "data": rows}
+
+
+class MLPredictRequest(BaseModel):
+    model_name: str = Field(..., min_length=1, max_length=120)
+    features: dict[str, Optional[float]] = Field(default_factory=dict)
+
+
+_ML_MODEL_CACHE: dict[str, object] = {}
+
+_MODEL_SPECS: dict[str, dict] = {
+    "kepler-koi-gradient-boosting": {
+        "artifact": "models/classical_ml/kepler-koi-gradient-boosting_v1.joblib",
+        "task": "kepler_koi_classification",
+        "features": ["koi_period", "koi_duration", "koi_depth", "koi_impact", "koi_prad", "koi_teq", "koi_insol", "koi_model_snr", "koi_steff", "koi_slogg", "koi_srad"],
+        "positive_label": "CONFIRMED",
+        "negative_label": "FALSE POSITIVE",
+        "disclaimer": "Catalog-level vetting baseline only; does not replace light-curve vetting or follow-up spectroscopy.",
+    },
+    "kepler-koi-random-forest": {
+        "artifact": "models/classical_ml/kepler-koi-random-forest_v1.joblib",
+        "task": "kepler_koi_classification",
+        "features": ["koi_period", "koi_duration", "koi_depth", "koi_impact", "koi_prad", "koi_teq", "koi_insol", "koi_model_snr", "koi_steff", "koi_slogg", "koi_srad"],
+        "positive_label": "CONFIRMED",
+        "negative_label": "FALSE POSITIVE",
+        "disclaimer": "Catalog-level vetting baseline only; does not replace light-curve vetting or follow-up spectroscopy.",
+    },
+    "kepler-koi-logistic-regression": {
+        "artifact": "models/classical_ml/kepler-koi-logistic-regression_v1.joblib",
+        "task": "kepler_koi_classification",
+        "features": ["koi_period", "koi_duration", "koi_depth", "koi_impact", "koi_prad", "koi_teq", "koi_insol", "koi_model_snr", "koi_steff", "koi_slogg", "koi_srad"],
+        "positive_label": "CONFIRMED",
+        "negative_label": "FALSE POSITIVE",
+        "disclaimer": "Linear baseline model; use alongside Gradient Boosting/Random Forest and physical checks.",
+    },
+    "hwc-habitability-proxy-gb": {
+        "artifact": "models/classical_ml/hwc-habitability-proxy-gb_v1.joblib",
+        "task": "habitability_proxy",
+        "features": ["p_mass", "p_radius", "p_period", "p_semi_major_axis", "p_eccentricity", "p_flux", "p_temp_equil", "s_temperature", "s_radius", "s_mass", "s_luminosity", "s_metallicity"],
+        "positive_label": "PHL HABITABLE PROXY",
+        "negative_label": "NON-HZ PROXY",
+        "disclaimer": "Approximates PHL HWC physical suitability heuristic ONLY — NEVER a probability of extraterrestrial life.",
+    },
+    "hwc-habitability-proxy-rf": {
+        "artifact": "models/classical_ml/hwc-habitability-proxy-rf_v1.joblib",
+        "task": "habitability_proxy",
+        "features": ["p_mass", "p_radius", "p_period", "p_semi_major_axis", "p_eccentricity", "p_flux", "p_temp_equil", "s_temperature", "s_radius", "s_mass", "s_luminosity", "s_metallicity"],
+        "positive_label": "PHL HABITABLE PROXY",
+        "negative_label": "NON-HZ PROXY",
+        "disclaimer": "Approximates PHL HWC physical suitability heuristic ONLY — NEVER a probability of extraterrestrial life.",
+    },
+    "catalog-anomaly-isolation-forest": {
+        "artifact": "models/classical_ml/catalog_isolation_forest_v2.joblib",
+        "task": "anomaly_detection",
+        "features": ["pl_rade", "pl_bmasse", "pl_orbper", "pl_eqt", "pl_insol", "st_teff"],
+        "positive_label": "in_distribution",
+        "negative_label": "anomalous",
+        "disclaimer": "Statistically unusual in catalog parameter space; not erroneous or confirmed habitable.",
+    },
+}
+
+
+@data_router.post("/ml/predict")
+def v1_ml_predict(req: MLPredictRequest, request: Request):
+    """Run real inference using validated/approved baseline ML artifacts."""
+    import math
+    import joblib
+    import numpy as np
+    import pandas as pd
+
+    check_rate_limit(request, limit=30)
+    spec = _MODEL_SPECS.get(req.model_name.strip())
+    if not spec:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Model '{req.model_name}' is not an approved/validated inference model (research models cannot serve predictions).",
+        )
+
+    art_path = (ROOT / spec["artifact"]).resolve()
+    if not str(art_path).startswith(str(ROOT.resolve())) or not art_path.exists():
+        raise HTTPException(
+            status_code=503,
+            detail=f"Model artifact not found on server: {spec['artifact']}. Run scripts/train_models.py --model baseline.",
+        )
+
+    if req.model_name not in _ML_MODEL_CACHE:
+        _ML_MODEL_CACHE[req.model_name] = joblib.load(art_path)
+    loaded = _ML_MODEL_CACHE[req.model_name]
+
+    feats = spec["features"]
+    row: dict[str, float] = {}
+    missing: list[str] = []
+    for f in feats:
+        val = req.features.get(f)
+        if val is None or not isinstance(val, (int, float)) or not math.isfinite(float(val)):
+            row[f] = float("nan")
+            missing.append(f)
+        else:
+            row[f] = float(val)
+
+    if spec["task"] == "anomaly_detection":
+        if missing:
+            raise HTTPException(
+                status_code=422,
+                detail=f"Anomaly detector requires all 6 finite features. Missing: {', '.join(missing)}",
+            )
+        arr = np.asarray([[row[f] for f in feats]], dtype=float)
+        pipe = loaded["pipeline"]
+        pred = int(pipe.predict(arr)[0])
+        score = float(pipe.decision_function(arr)[0])
+        return {
+            "status": "Success",
+            "model_name": req.model_name,
+            "task": spec["task"],
+            "prediction": spec["positive_label"] if pred > 0 else spec["negative_label"],
+            "decision_score": round(score, 4),
+            "missing_features": missing,
+            "disclaimer": spec["disclaimer"],
+        }
+
+    X_df = pd.DataFrame([row], columns=feats)
+    pred_cls = int(loaded.predict(X_df)[0])
+    proba = float(loaded.predict_proba(X_df)[0][1]) if hasattr(loaded, "predict_proba") else None
+    return {
+        "status": "Success",
+        "model_name": req.model_name,
+        "task": spec["task"],
+        "prediction": spec["positive_label"] if pred_cls == 1 else spec["negative_label"],
+        "probability_positive": round(proba, 4) if proba is not None else None,
+        "missing_features": missing,
+        "disclaimer": spec["disclaimer"],
+    }

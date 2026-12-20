@@ -6,6 +6,7 @@ __pycache__/
 *.db
 *.db-shm
 *.db-wal
+*.tsbuildinfo
 uploads/*
 !uploads/.gitkeep
 models/false_positive_model.joblib

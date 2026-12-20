@@ -131,12 +131,14 @@ const Archive = () => {
   const [koiDisp, setKoiDisp] = useState('');
   const [koiQuery, setKoiQuery] = useState('');
   const [loadingKoi, setLoadingKoi] = useState(false);
+  const [koiError, setKoiError] = useState('');
 
   // Stellar hosts
   const [hosts, setHosts] = useState<HostRecord[]>([]);
   const [hostQuery, setHostQuery] = useState('');
   const [minPlanets, setMinPlanets] = useState(2);
   const [loadingHosts, setLoadingHosts] = useState(false);
+  const [hostsError, setHostsError] = useState('');
 
   // Ephemeris & Publications
   const [ephTarget, setEphTarget] = useState('55 Cnc e');
@@ -162,22 +164,40 @@ const Archive = () => {
 
   const loadKois = useCallback((disp: string, q: string) => {
     setLoadingKoi(true);
+    setKoiError('');
     const params = new URLSearchParams({ limit: '40' });
     if (disp) params.set('disposition', disp);
     if (q.trim()) params.set('query', q.trim());
-    apiFetch<{ data: KoiRecord[] }>(`/api/archive/kepler?${params.toString()}`)
-      .then((res) => setKois(res.data || []))
-      .catch(() => setKois([]))
+    apiFetch<{ data: KoiRecord[]; status?: string; message?: string }>(`/api/archive/kepler?${params.toString()}`)
+      .then((res) => {
+        setKois(res.data || []);
+        if (res.status === 'Unavailable') {
+          setKoiError(res.message || 'Kepler KOI data is currently unavailable.');
+        }
+      })
+      .catch((err) => {
+        setKois([]);
+        setKoiError(err instanceof Error ? err.message : 'Failed to load Kepler KOI table.');
+      })
       .finally(() => setLoadingKoi(false));
   }, []);
 
   const loadHosts = useCallback((q: string, minP: number) => {
     setLoadingHosts(true);
+    setHostsError('');
     const params = new URLSearchParams({ min_planets: String(minP), limit: '40' });
     if (q.trim()) params.set('query', q.trim());
-    apiFetch<{ data: HostRecord[] }>(`/api/archive/stellar-hosts?${params.toString()}`)
-      .then((res) => setHosts(res.data || []))
-      .catch(() => setHosts([]))
+    apiFetch<{ data: HostRecord[]; status?: string; message?: string }>(`/api/archive/stellar-hosts?${params.toString()}`)
+      .then((res) => {
+        setHosts(res.data || []);
+        if (res.status === 'Unavailable') {
+          setHostsError(res.message || 'Stellar host data is currently unavailable.');
+        }
+      })
+      .catch((err) => {
+        setHosts([]);
+        setHostsError(err instanceof Error ? err.message : 'Failed to load stellar hosts table.');
+      })
       .finally(() => setLoadingHosts(false));
   }, []);
 
@@ -345,6 +365,11 @@ const Archive = () => {
         {/* Tab: Kepler KOI cumulative */}
         {tab === 'kepler' && (
           <div className="space-y-4">
+            {koiError && (
+              <div role="alert" className="rounded-lg border border-red-500/25 bg-red-500/10 px-4 py-2.5 text-xs text-red-600 dark:text-red-400">
+                {koiError}
+              </div>
+            )}
             <div className="flex flex-wrap gap-3 items-center bg-card border border-border p-4 rounded-xl">
               <div className="relative flex-1 min-w-[200px]">
                 <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -419,6 +444,11 @@ const Archive = () => {
         {/* Tab: Host Stars */}
         {tab === 'hosts' && (
           <div className="space-y-4">
+            {hostsError && (
+              <div role="alert" className="rounded-lg border border-red-500/25 bg-red-500/10 px-4 py-2.5 text-xs text-red-600 dark:text-red-400">
+                {hostsError}
+              </div>
+            )}
             <div className="flex flex-wrap gap-3 items-center bg-card border border-border p-4 rounded-xl">
               <input
                 type="search"

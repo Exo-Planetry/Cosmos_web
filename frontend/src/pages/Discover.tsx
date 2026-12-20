@@ -19,7 +19,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { apiFetch } from '../lib/api';
+import { ApiError, apiFetch } from '../lib/api';
 import { formatNum } from '../lib/format';
 import type {
   HZCalcResponse,
@@ -143,7 +143,11 @@ const Discover = () => {
       setTessMessage(`Synced ${res.synced} live TESS TOI candidates from NASA.`);
       loadTess(disposition);
     } catch (err) {
-      setTessMessage(err instanceof Error ? err.message : 'Unable to sync TESS TOI table.');
+      if (err instanceof ApiError && err.status === 401) {
+        setTessMessage('Sign in as a researcher or admin to trigger a live NASA TESS TOI sync.');
+      } else {
+        setTessMessage(err instanceof Error ? err.message : 'Unable to sync TESS TOI table.');
+      }
     } finally {
       setSyncingTess(false);
     }
