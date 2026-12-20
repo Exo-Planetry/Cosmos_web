@@ -3,7 +3,7 @@ services:
     name: cosmos
     runtime: python
     buildCommand: pip install -r requirements.txt
-    startCommand: sh -c "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-10000}"
+    startCommand: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-10000}"
     envVars:
       - key: ENV
         value: production
@@ -13,3 +13,5 @@ services:
         sync: false
       - key: CORS_ORIGINS
         sync: false
+      - key: SUPABASE_MODELS_URL
+        value: https://awkolwsvmgirgvpqzlnd.supabase.co/storage/v1/object/public/cosmos-models

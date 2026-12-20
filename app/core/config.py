@@ -45,6 +45,7 @@ if ENV == "production" and (SECRET == _default_secret or len(SECRET) < 32):
 MAX_UPLOAD_BYTES = _int_env("MAX_UPLOAD_BYTES", 20 * 1024 * 1024)
 RATE_LIMIT_PER_MINUTE = _int_env("RATE_LIMIT_PER_MINUTE", 60)
 CACHE_TTL_SECONDS = _int_env("CACHE_TTL_SECONDS", 900)
+SUPABASE_MODELS_URL = os.getenv("SUPABASE_MODELS_URL", "").strip().rstrip("/")
 
 _raw_cors = os.getenv(
     "CORS_ORIGINS",

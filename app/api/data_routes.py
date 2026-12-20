@@ -571,10 +571,30 @@ def v1_ml_predict(req: MLPredictRequest, request: Request):
         )
 
     art_path = (ROOT / spec["artifact"]).resolve()
-    if not str(art_path).startswith(str(ROOT.resolve())) or not art_path.exists():
+    if not str(art_path).startswith(str(ROOT.resolve())):
+        raise HTTPException(status_code=400, detail="Invalid model artifact path.")
+
+    if not art_path.exists():
+        from app.core.config import SUPABASE_MODELS_URL
+        import httpx
+
+        if SUPABASE_MODELS_URL:
+            remote_url = f"{SUPABASE_MODELS_URL}/{art_path.name}"
+            try:
+                with httpx.Client(timeout=60, follow_redirects=True) as client:
+                    resp = client.get(remote_url)
+                    if resp.status_code == 200 and len(resp.content) > 0:
+                        art_path.parent.mkdir(parents=True, exist_ok=True)
+                        tmp_path = art_path.with_suffix(".tmp")
+                        tmp_path.write_bytes(resp.content)
+                        tmp_path.replace(art_path)
+            except Exception:
+                pass
+
+    if not art_path.exists():
         raise HTTPException(
             status_code=503,
-            detail=f"Model artifact not found on server: {spec['artifact']}. Run scripts/train_models.py --model baseline.",
+            detail=f"Model artifact not found on server: {spec['artifact']}. Upload models to Supabase Storage or run scripts/train_models.py --model baseline.",
         )
 
     if req.model_name not in _ML_MODEL_CACHE:

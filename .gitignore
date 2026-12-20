@@ -3,6 +3,7 @@ __pycache__/
 .venv/
 .pytest_cache/
 .env
+api.txt
 *.db
 *.db-shm
 *.db-wal
