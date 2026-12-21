@@ -252,10 +252,10 @@ const Archive = () => {
           <div>
             <h1 className="text-3xl md:text-4xl font-bold tracking-tight flex items-center gap-3">
               <Database className="h-8 w-8 text-blue-500" />
-              NASA Exoplanet Archive
+              Exoplanet Archive
             </h1>
             <p className="text-muted-foreground mt-1">
-              Direct integration with IPAC/Caltech TAP tables: <code className="text-xs">pscomppars</code>, <code className="text-xs">ps</code>, <code className="text-xs">cumulative</code>, <code className="text-xs">stellarhosts</code> &amp; transit ephemeris.
+              IPAC/Caltech catalog tables and transit schedules.
             </p>
           </div>
           <a
@@ -294,21 +294,21 @@ const Archive = () => {
               <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
                 <p className="text-xs text-muted-foreground uppercase">Confirmed Planets</p>
                 <p className="text-3xl font-bold mt-1">
-                  {loadingStats ? '…' : stats?.confirmed_planets.toLocaleString() ?? '—'}
+                  {loadingStats ? '…' : stats?.confirmed_planets.toLocaleString() ?? '-'}
                 </p>
                 <p className="text-xs text-muted-foreground mt-1">{stats?.source}</p>
               </div>
               <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
                 <p className="text-xs text-muted-foreground uppercase">Host Stars</p>
                 <p className="text-3xl font-bold mt-1">
-                  {loadingStats ? '…' : stats?.host_stars.toLocaleString() ?? '—'}
+                  {loadingStats ? '…' : stats?.host_stars.toLocaleString() ?? '-'}
                 </p>
                 <p className="text-xs text-muted-foreground mt-1">Distinct planetary systems</p>
               </div>
               <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
                 <p className="text-xs text-muted-foreground uppercase">Discovery Methods</p>
                 <p className="text-3xl font-bold mt-1">
-                  {loadingStats ? '…' : stats?.discovery_methods.length ?? '—'}
+                  {loadingStats ? '…' : stats?.discovery_methods.length ?? '-'}
                 </p>
                 <p className="text-xs text-muted-foreground mt-1">Active detection techniques</p>
               </div>
@@ -422,13 +422,13 @@ const Archive = () => {
                       kois.map((k) => (
                         <tr key={k.kepoi_name} className="hover:bg-muted/40">
                           <td className="px-5 py-3 font-medium">{k.kepoi_name}</td>
-                          <td className="px-5 py-3 text-muted-foreground">{k.kepler_name || '—'}</td>
+                          <td className="px-5 py-3 text-muted-foreground">{k.kepler_name || '-'}</td>
                           <td className="px-5 py-3 text-xs font-semibold">{k.disposition}</td>
                           <td className="px-5 py-3">{formatNum(k.koi_score, 3)}</td>
                           <td className="px-5 py-3 text-muted-foreground">{formatNum(k.period_days, 2)}</td>
                           <td className="px-5 py-3 text-muted-foreground">{formatNum(k.radius_earth, 2)}</td>
-                          <td className="px-5 py-3 font-semibold text-emerald-600 dark:text-emerald-400">{formatNum(k.esi_score, 3, '—')}</td>
-                          <td className="px-5 py-3 text-xs text-muted-foreground">{k.hz_class || '—'}</td>
+                          <td className="px-5 py-3 font-semibold text-emerald-600 dark:text-emerald-400">{formatNum(k.esi_score, 3, '-')}</td>
+                          <td className="px-5 py-3 text-xs text-muted-foreground">{k.hz_class || '-'}</td>
                         </tr>
                       ))
                     ) : (
@@ -501,7 +501,7 @@ const Archive = () => {
                             <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: starDotColor(h.st_teff) }} />
                             {h.hostname}
                           </td>
-                          <td className="px-5 py-3 font-semibold">{h.sy_pnum ?? '—'}</td>
+                          <td className="px-5 py-3 font-semibold">{h.sy_pnum ?? '-'}</td>
                           <td className="px-5 py-3 text-muted-foreground">{formatNum(h.st_teff, 0)}</td>
                           <td className="px-5 py-3 text-muted-foreground">{formatNum(h.st_rad, 2)}</td>
                           <td className="px-5 py-3 text-muted-foreground">{formatNum(h.st_mass, 2)}</td>
@@ -555,7 +555,7 @@ const Archive = () => {
               <div className="rounded-xl border border-border bg-card overflow-hidden">
                 <div className="p-5 border-b border-border flex flex-wrap justify-between gap-2">
                   <div>
-                    <h2 className="font-bold text-lg">{ephemeris.planet} — Upcoming Transits</h2>
+                    <h2 className="font-bold text-lg">{ephemeris.planet}: Upcoming Transits</h2>
                     <p className="text-xs text-muted-foreground">
                       Period: {formatNum(ephemeris.period_days, 5)} d · Source: {ephemeris.source}
                     </p>
@@ -576,9 +576,9 @@ const Archive = () => {
                       {ephemeris.events.map((ev) => (
                         <tr key={ev.epoch} className="hover:bg-muted/40">
                           <td className="px-5 py-3 font-medium">#{ev.epoch}</td>
-                          <td className="px-5 py-3 text-muted-foreground">{ev.ingress_utc || '—'}</td>
+                          <td className="px-5 py-3 text-muted-foreground">{ev.ingress_utc || '-'}</td>
                           <td className="px-5 py-3 font-semibold text-blue-600 dark:text-blue-400">{ev.mid_utc}</td>
-                          <td className="px-5 py-3 text-muted-foreground">{ev.egress_utc || '—'}</td>
+                          <td className="px-5 py-3 text-muted-foreground">{ev.egress_utc || '-'}</td>
                           <td className="px-5 py-3 text-muted-foreground">{ev.mid_jd}</td>
                         </tr>
                       ))}
@@ -609,7 +609,7 @@ const Archive = () => {
                     <tbody className="divide-y divide-border">
                       {pubs.slice(0, 12).map((p, i) => (
                         <tr key={i} className="hover:bg-muted/40">
-                          <td className="px-5 py-3">{p.pubdate || '—'}</td>
+                          <td className="px-5 py-3">{p.pubdate || '-'}</td>
                           <td className="px-5 py-3">{p.default_flag === 1 ? 'Yes' : 'Alt'}</td>
                           <td className="px-5 py-3 text-muted-foreground">{formatNum(p.pl_orbper, 4)}</td>
                           <td className="px-5 py-3 text-muted-foreground">{formatNum(p.pl_rade, 3)}</td>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Globe2, Moon, Orbit, Search, Sparkles, X } from 'lucide-react';
 import { apiFetch } from '../lib/api';
+import { fetchSolarBodiesFromSupabase } from '../lib/supabaseFallback';
 import { formatNum } from '../lib/format';
 import ImageFallback from '../components/common/ImageFallback';
 
@@ -57,6 +58,44 @@ const SolarSystem = () => {
 
   useEffect(() => {
     const controller = new AbortController();
+    const applyBodies = (
+      rows: Array<{
+        name: string;
+        mass_earth?: number | null;
+        radius_earth?: number | null;
+        density_g_cm3?: number | null;
+        surface_gravity_m_s2?: number | null;
+        escape_velocity_km_s?: number | null;
+        sidereal_rotation_hours?: number | null;
+        solar_day_hours?: number | null;
+        known_moons_snapshot?: number;
+        snapshot_date?: string | null;
+      }>
+    ) => {
+      const byName = new Map(rows.map((p) => [p.name.toLowerCase(), p]));
+      setPlanets(
+        SOLAR_SYSTEM.map((local) => {
+          const live = byName.get(local.name.toLowerCase());
+          if (!live) return local;
+          return {
+            ...local,
+            mass: live.mass_earth ?? local.mass,
+            radius: live.radius_earth ?? local.radius,
+            moons: live.known_moons_snapshot ?? local.moons,
+            densityGCm3: live.density_g_cm3 ?? local.densityGCm3,
+            escapeVelocityKmS: live.escape_velocity_km_s ?? local.escapeVelocityKmS,
+            siderealRotationHours: live.sidereal_rotation_hours ?? null,
+            solarDayHours: live.solar_day_hours ?? null,
+            snapshotDate: live.snapshot_date ?? null,
+            gravity:
+              live.surface_gravity_m_s2 != null
+                ? `${live.surface_gravity_m_s2.toFixed(2)} m/s²`
+                : local.gravity,
+          };
+        })
+      );
+    };
+
     apiFetch<{
       data?: Array<{
         name: string;
@@ -72,32 +111,11 @@ const SolarSystem = () => {
       }>;
     }>('/api/v1/solar-system/bodies', { signal: controller.signal })
       .then((res) => {
-        if (!res.data?.length) return;
-        const byName = new Map(res.data.map((p) => [p.name.toLowerCase(), p]));
-        setPlanets(
-          SOLAR_SYSTEM.map((local) => {
-            const live = byName.get(local.name.toLowerCase());
-            if (!live) return local;
-            return {
-              ...local,
-              mass: live.mass_earth ?? local.mass,
-              radius: live.radius_earth ?? local.radius,
-              moons: live.known_moons_snapshot ?? local.moons,
-              densityGCm3: live.density_g_cm3 ?? local.densityGCm3,
-              escapeVelocityKmS: live.escape_velocity_km_s ?? local.escapeVelocityKmS,
-              siderealRotationHours: live.sidereal_rotation_hours ?? null,
-              solarDayHours: live.solar_day_hours ?? null,
-              snapshotDate: live.snapshot_date ?? null,
-              gravity:
-                live.surface_gravity_m_s2 != null
-                  ? `${live.surface_gravity_m_s2.toFixed(2)} m/s²`
-                  : local.gravity,
-            };
-          })
-        );
+        if (res.data?.length) applyBodies(res.data);
       })
-      .catch(() => {
-        // Keep local reference snapshot if backend unavailable
+      .catch(async () => {
+        const sbRows = await fetchSolarBodiesFromSupabase();
+        if (sbRows?.length) applyBodies(sbRows);
       });
     return () => controller.abort();
   }, []);
@@ -306,7 +324,7 @@ const SolarSystem = () => {
                     <p className="font-semibold mt-0.5">
                       {selectedPlanet.densityGCm3 !== undefined
                         ? `${formatNum(selectedPlanet.densityGCm3, 2)} g/cm³`
-                        : '—'}
+                        : '-'}
                     </p>
                   </div>
                 </div>

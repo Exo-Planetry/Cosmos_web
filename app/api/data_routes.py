@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import json
+import logging
 from pathlib import Path
 from typing import Optional
 
+import httpx
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 
+from app.core.config import SUPABASE_MODELS_URL
 from app.core.limits import check_rate_limit
 from app.db.database import SessionLocal
 from app.db.models import (
@@ -32,7 +35,9 @@ from app.repositories.catalog import (
 )
 
 data_router = APIRouter(prefix="/api/v1", tags=["Data Governance & Scientific Catalog"])
+logger = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[2]
+_MAX_MODEL_BYTES = 50 * 1024 * 1024
 
 
 @data_router.get("/data/sources")
@@ -574,22 +579,20 @@ def v1_ml_predict(req: MLPredictRequest, request: Request):
     if not str(art_path).startswith(str(ROOT.resolve())):
         raise HTTPException(status_code=400, detail="Invalid model artifact path.")
 
-    if not art_path.exists():
-        from app.core.config import SUPABASE_MODELS_URL
-        import httpx
-
-        if SUPABASE_MODELS_URL:
-            remote_url = f"{SUPABASE_MODELS_URL}/{art_path.name}"
-            try:
-                with httpx.Client(timeout=60, follow_redirects=True) as client:
-                    resp = client.get(remote_url)
-                    if resp.status_code == 200 and len(resp.content) > 0:
-                        art_path.parent.mkdir(parents=True, exist_ok=True)
-                        tmp_path = art_path.with_suffix(".tmp")
-                        tmp_path.write_bytes(resp.content)
-                        tmp_path.replace(art_path)
-            except Exception:
-                pass
+    if not art_path.exists() and SUPABASE_MODELS_URL:
+        remote_url = f"{SUPABASE_MODELS_URL}/{art_path.name}"
+        try:
+            with httpx.Client(timeout=60, follow_redirects=True) as client:
+                resp = client.get(remote_url)
+                if resp.status_code == 200 and 0 < len(resp.content) <= _MAX_MODEL_BYTES:
+                    art_path.parent.mkdir(parents=True, exist_ok=True)
+                    tmp_path = art_path.with_suffix(".tmp")
+                    tmp_path.write_bytes(resp.content)
+                    tmp_path.replace(art_path)
+                else:
+                    logger.warning("Supabase model fetch failed: %s -> HTTP %s (%s bytes)", remote_url, resp.status_code, len(resp.content))
+        except Exception as exc:
+            logger.warning("Supabase model fetch error for %s: %s", remote_url, exc)
 
     if not art_path.exists():
         raise HTTPException(

@@ -90,7 +90,7 @@ def clean_catalog_dataframe(
         excl = set(text_columns or set())
 
     # Replace empty whitespace-only strings with NaN
-    for col in out.select_dtypes(include=["object"]).columns:
+    for col in out.select_dtypes(include=["object", "string"]).columns:
         out[col] = out[col].map(
             lambda x: np.nan if isinstance(x, str) and x.strip().lower() in NULL_TOKENS else (x.strip() if isinstance(x, str) else x)
         )

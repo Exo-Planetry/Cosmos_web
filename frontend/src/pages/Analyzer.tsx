@@ -178,7 +178,7 @@ const Analyzer = () => {
         body: formData,
       });
       setUploadStatus(
-        `Analyzed ${file.name} — Score ${res.candidate_assessment?.score ?? '—'}/100 (${res.candidate_assessment?.label ?? 'Complete'})`
+        `Analyzed ${file.name}: Score ${res.candidate_assessment?.score ?? '-'}/100 (${res.candidate_assessment?.label ?? 'Complete'})`
       );
       if (res.target_name) setTargetName(res.target_name);
     } catch (err) {
@@ -201,9 +201,9 @@ const Analyzer = () => {
       <div className="max-w-7xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4">
         <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">Advanced Analysis Pipeline</h1>
+            <h1 className="text-3xl font-bold tracking-tight">Analyzer</h1>
             <p className="text-muted-foreground mt-1">
-              Multi-method exoplanet detection, candidate validation, and physical parameter estimation.
+              Run detection checks and physical estimates.
             </p>
           </div>
           <div>

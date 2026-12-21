@@ -12,6 +12,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { ApiError, apiFetch } from '../lib/api';
+import { fetchPlanetsFromSupabase } from '../lib/supabaseFallback';
 import { formatNum, toFiniteNumber } from '../lib/format';
 import SourceBadge from '../components/common/SourceBadge';
 import type { PlanetRecord, PlanetsResponse } from '../types/api';
@@ -72,10 +73,23 @@ const Explore = () => {
         setPlanets(data.data || []);
         setTotal(data.total ?? (data.data?.length || 0));
       })
-      .catch((err) => {
+      .catch(async (err) => {
         if (err instanceof DOMException && err.name === 'AbortError') return;
-        setError(err instanceof Error ? err.message : 'Failed to load exoplanet catalog.');
-        setPlanets([]);
+        const sb = await fetchPlanetsFromSupabase(debouncedQuery, PAGE_SIZE, page * PAGE_SIZE);
+        if (sb && sb.data.length > 0) {
+          setPlanets(sb.data);
+          setTotal(sb.total);
+          setError('');
+        } else {
+          setError(
+            sb
+              ? 'No planets found in Supabase yet. Run scripts/migrate_to_supabase.py or start the backend (./start_dev.ps1).'
+              : err instanceof Error
+                ? err.message
+                : 'Failed to load exoplanet catalog.'
+          );
+          setPlanets([]);
+        }
       })
       .finally(() => setIsLoading(false));
   }, [debouncedQuery, page]);
@@ -163,7 +177,7 @@ const Explore = () => {
           <div>
             <h1 className="text-3xl font-bold tracking-tight">Explore Exoplanets</h1>
             <p className="text-muted-foreground mt-1">
-              Search and paginate through {total.toLocaleString()} indexed exoplanet records with ESI &amp; HZ scoring.
+              Search {total.toLocaleString()} exoplanets with ESI and HZ scores.
             </p>
           </div>
           <div className="flex items-center gap-3">
@@ -330,7 +344,7 @@ const Explore = () => {
                       <td className="px-6 py-3.5 text-muted-foreground">{formatNum(planet.pl_masse, 2)}</td>
                       <td className="px-6 py-3.5 text-muted-foreground">{formatNum(planet.pl_orbper, 2)}</td>
                       <td className="px-6 py-3.5 font-semibold text-emerald-600 dark:text-emerald-400">
-                        {planet.esi_score != null ? planet.esi_score.toFixed(3) : '—'}
+                        {planet.esi_score != null ? planet.esi_score.toFixed(3) : '-'}
                       </td>
                       <td className="px-6 py-3.5 text-muted-foreground text-xs">
                         {planet.hz_class || 'Unknown'}

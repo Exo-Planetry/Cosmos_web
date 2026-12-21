@@ -19,7 +19,8 @@ def _client_key(request: Request) -> str:
 def check_rate_limit(request: Request, limit: int | None = None):
     global _last_prune
     max_hits = limit if limit is not None else RATE_LIMIT_PER_MINUTE
-    key = _client_key(request)
+    # Scope buckets per client + endpoint path so browsing GET routes never exhausts POST limits
+    key = f"{_client_key(request)}:{request.method}:{request.url.path}"
     now = monotonic()
     with _lock:
         if now - _last_prune > 120:

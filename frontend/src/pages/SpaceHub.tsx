@@ -97,13 +97,13 @@ const SpaceHub = () => {
   };
 
   return (
-    <div className="flex-1 p-4 md:p-8 overflow-auto">
-      <div className="max-w-7xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4">
+    <div className="flex-1 p-4 md:p-8 overflow-y-auto overflow-x-hidden min-w-0">
+      <div className="max-w-7xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4 min-w-0">
         <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Live Space Hub</h1>
+            <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Space Hub</h1>
             <p className="text-muted-foreground mt-1">
-              Real-time public telemetry from NASA APOD, JPL Horizons/CAD, Fireball, EONET, ISS &amp; Image Archive.
+              NASA APOD, ISS telemetry, NEOs, and Earth events.
             </p>
           </div>
           <span className="text-xs px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 inline-flex items-center gap-1.5 self-start sm:self-auto">
@@ -112,8 +112,8 @@ const SpaceHub = () => {
         </header>
 
         {/* APOD Hero */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-8 rounded-2xl border border-border bg-card overflow-hidden shadow-sm flex flex-col">
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 min-w-0">
+          <div className="lg:col-span-8 min-w-0 rounded-2xl border border-border bg-card overflow-hidden shadow-sm flex flex-col">
             <div className="relative h-72 sm:h-80 bg-muted/60 overflow-hidden">
               {apod?.url && apod.media_type !== 'video' ? (
                 <ImageFallback
@@ -148,7 +148,7 @@ const SpaceHub = () => {
           </div>
 
           {/* Live ISS + Summary Telemetry */}
-          <div className="lg:col-span-4 flex flex-col gap-6">
+          <div className="lg:col-span-4 min-w-0 flex flex-col gap-6">
             <div className="rounded-2xl border border-border bg-card p-6 shadow-sm space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">

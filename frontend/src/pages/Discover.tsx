@@ -176,9 +176,9 @@ const Discover = () => {
       <div className="max-w-7xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4">
         <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Discovery &amp; Habitability Lab</h1>
+            <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Discovery Lab</h1>
             <p className="text-muted-foreground mt-1">
-              Interactive transit physics, Kopparapu (2013/2014) HZ model, live TESS TOI candidates &amp; ESI rankings.
+              Transit simulator, habitable zone model, and TESS candidates.
             </p>
           </div>
           <span className="text-xs px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/25 inline-flex items-center gap-1.5 self-start sm:self-auto">
@@ -293,7 +293,7 @@ const Discover = () => {
                         left: `${(hz.optimistic_inner_au / hzMaxAu) * 100}%`,
                         width: `${Math.max(2, ((hz.optimistic_outer_au - hz.optimistic_inner_au) / hzMaxAu) * 100)}%`,
                       }}
-                      title="Optimistic HZ (Recent Venus – Early Mars)"
+                      title="Optimistic HZ (Recent Venus to Early Mars)"
                     />
                     <div
                       className="absolute top-1 bottom-1 rounded bg-emerald-500/65 border border-emerald-300/70"
@@ -301,7 +301,7 @@ const Discover = () => {
                         left: `${(hz.conservative_inner_au / hzMaxAu) * 100}%`,
                         width: `${Math.max(2, ((hz.conservative_outer_au - hz.conservative_inner_au) / hzMaxAu) * 100)}%`,
                       }}
-                      title="Conservative HZ (Runaway – Maximum Greenhouse)"
+                      title="Conservative HZ (Runaway to Maximum Greenhouse)"
                     />
                   </div>
                 )}
@@ -346,7 +346,7 @@ const Discover = () => {
               </label>
             </div>
             <p className="text-[11px] text-muted-foreground">
-              Luminosity: <strong>{hz ? hz.luminosity_solar.toFixed(3) : '—'} L⊙</strong> ·
+              Luminosity: <strong>{hz ? hz.luminosity_solar.toFixed(3) : '-'} L⊙</strong> ·
               Green = Conservative HZ · Amber = Optimistic HZ
             </p>
           </div>
@@ -388,7 +388,7 @@ const Discover = () => {
                     <tr key={p.pl_name} className="hover:bg-muted/40 transition-colors">
                       <td className="px-6 py-3 font-medium">{p.pl_name}</td>
                       <td className="px-6 py-3 font-bold text-emerald-600 dark:text-emerald-400">
-                        {p.esi_score != null ? p.esi_score.toFixed(3) : '—'}
+                        {p.esi_score != null ? p.esi_score.toFixed(3) : '-'}
                       </td>
                       <td className="px-6 py-3">
                         <span className={`text-xs px-2.5 py-0.5 rounded-full font-medium ${hzBadgeClass(p.hz_class)}`}>
@@ -477,9 +477,9 @@ const Discover = () => {
                   tess.map((t) => (
                     <tr key={t.toi} className="hover:bg-muted/40 transition-colors">
                       <td className="px-6 py-3 font-medium">TOI-{t.toi}</td>
-                      <td className="px-6 py-3 text-xs font-semibold">{t.disposition || '—'}</td>
+                      <td className="px-6 py-3 text-xs font-semibold">{t.disposition || '-'}</td>
                       <td className="px-6 py-3 font-semibold text-emerald-600 dark:text-emerald-400">
-                        {t.esi_score != null ? t.esi_score.toFixed(3) : '—'}
+                        {t.esi_score != null ? t.esi_score.toFixed(3) : '-'}
                       </td>
                       <td className="px-6 py-3">
                         <span className={`text-xs px-2.5 py-0.5 rounded-full font-medium ${hzBadgeClass(t.hz_class)}`}>

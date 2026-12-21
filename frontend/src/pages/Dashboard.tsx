@@ -4,6 +4,10 @@ import type { LucideIcon } from 'lucide-react';
 import { Activity, ArrowRight, Globe, Loader2, Sparkles, Star, Telescope } from 'lucide-react';
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { apiFetch } from '../lib/api';
+import {
+  fetchDashboardFromSupabase,
+  type SupabaseCatalogOverview,
+} from '../lib/supabaseFallback';
 import ImageFallback from '../components/common/ImageFallback';
 import SourceBadge from '../components/common/SourceBadge';
 import type { AnalyticsSummary, ApodResponse } from '../types/api';
@@ -33,7 +37,7 @@ interface MetricCardProps {
 
 const MetricCard = ({ title, value, icon: Icon, description, to }: MetricCardProps) => {
   const content = (
-    <div className="rounded-xl border border-border bg-card p-6 shadow-sm flex flex-col gap-2 hover:border-blue-500/40 hover:shadow-md transition-all duration-300 h-full">
+    <div className="card-interactive rounded-xl border border-border bg-card p-6 shadow-sm flex flex-col gap-2 hover:border-blue-500/40 hover:shadow-md h-full">
       <div className="flex items-center gap-4">
         <div className="p-3 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400">
           <Icon className="h-6 w-6" />
@@ -57,6 +61,7 @@ const MetricCard = ({ title, value, icon: Icon, description, to }: MetricCardPro
 
 const Dashboard = () => {
   const [summary, setSummary] = useState<AnalyticsSummary | null>(null);
+  const [supabaseOverview, setSupabaseOverview] = useState<SupabaseCatalogOverview | null>(null);
   const [apod, setApod] = useState<ApodResponse | null>(null);
   const [timeline, setTimeline] = useState<TimelinePoint[]>([]);
   const [timelineSource, setTimelineSource] = useState('Local COSMOS DB');
@@ -73,9 +78,20 @@ const Dashboard = () => {
       .then((res) => {
         if (res.data) setSummary(res.data);
       })
-      .catch((err) => {
+      .catch(async (err) => {
         if (err instanceof DOMException && err.name === 'AbortError') return;
-        setError('Live analytics are currently unavailable.');
+        const sb = await fetchDashboardFromSupabase();
+        if (sb) {
+          setSupabaseOverview(sb);
+          if (sb.completeness) setCompleteness(sb.completeness);
+          setDataFreshness('cached');
+          setTimelineSource('Supabase PostgreSQL');
+          setError(
+            'API server offline. Showing Supabase data. Run ./start_dev.ps1 for full access.'
+          );
+        } else {
+          setError('Backend API (:8000) is offline. Run ./start_dev.ps1 to start the server.');
+        }
       })
       .finally(() => setIsLoading(false));
 
@@ -113,35 +129,44 @@ const Dashboard = () => {
     return () => controller.abort();
   }, []);
 
+  const usingSupabase = !summary && Boolean(supabaseOverview);
   const totalPlanetsText = summary
     ? summary.total_planets.toLocaleString()
-    : isLoading
-      ? '…'
-      : '—';
+    : supabaseOverview
+      ? supabaseOverview.totalPlanets.toLocaleString()
+      : isLoading
+        ? '…'
+        : '-';
   const habitableText = summary
     ? summary.habitable_candidates.toLocaleString()
-    : isLoading
-      ? '…'
-      : '—';
+    : supabaseOverview
+      ? supabaseOverview.habitableCandidates.toLocaleString()
+      : isLoading
+        ? '…'
+        : '-';
   const analysesText = summary
     ? summary.total_analyses.toLocaleString()
-    : isLoading
-      ? '…'
-      : '—';
+    : supabaseOverview
+      ? supabaseOverview.solarSystemBodies.toLocaleString()
+      : isLoading
+        ? '…'
+        : '-';
   const avgScoreText = summary
     ? `${summary.average_candidate_score.toFixed(1)}`
-    : isLoading
-      ? '…'
-      : '—';
+    : supabaseOverview
+      ? `${supabaseOverview.modelVersions}`
+      : isLoading
+        ? '…'
+        : '-';
 
   return (
     <div className="flex-1 p-4 md:p-8 overflow-auto">
       <div className="max-w-7xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4">
         <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="flex flex-col gap-1.5">
-            <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Research Dashboard</h1>
+            <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Dashboard</h1>
             <p className="text-muted-foreground text-base md:text-lg">
-              Live exoplanet catalog metrics, analysis runs, and discovery trends.
+              Catalog metrics and discovery trends.
             </p>
           </div>
           <Link
@@ -174,21 +199,22 @@ const Dashboard = () => {
             title="Temperate Candidates"
             value={habitableText}
             icon={Activity}
-            description="Equilibrium temp 180–320 K"
+            description="Equilibrium temp 180 to 320 K"
             to="/explore"
           />
           <MetricCard
-            title="Analyses Run"
+            title={usingSupabase ? 'Solar System Bodies' : 'Analyses Run'}
             value={analysesText}
             icon={Telescope}
-            description="Completed pipeline assessments"
-            to="/analyze"
+            description={usingSupabase ? 'Live rows in Supabase solar_system_bodies' : 'Completed pipeline assessments'}
+            to={usingSupabase ? '/stars' : '/analyze'}
           />
           <MetricCard
-            title="Mean Candidate Score"
+            title={usingSupabase ? 'Registered ML Models' : 'Mean Candidate Score'}
             value={avgScoreText}
             icon={Star}
-            description="Out of 100 across saved runs"
+            description={usingSupabase ? 'Live rows in Supabase model_versions' : 'Out of 100 across saved runs'}
+            to={usingSupabase ? '/ai' : undefined}
           />
         </section>
 
@@ -270,9 +296,11 @@ const Dashboard = () => {
 
           <div className="rounded-xl border border-border bg-card p-6 shadow-sm flex flex-col">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-semibold text-lg">Recent Analyses</h2>
+              <h2 className="font-semibold text-lg">
+                {usingSupabase && !summary ? 'Models in Supabase' : 'Recent Analyses'}
+              </h2>
               <Link
-                to="/analyze"
+                to={usingSupabase && !summary ? '/ai' : '/analyze'}
                 className="text-xs text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1"
               >
                 Open <ArrowRight className="h-3 w-3" />
@@ -298,6 +326,21 @@ const Dashboard = () => {
                     <span className="shrink-0 text-xs font-semibold px-2.5 py-1 bg-blue-500/10 text-blue-600 dark:text-blue-400 rounded-full">
                       {item.score.toFixed(1)}
                     </span>
+                  </li>
+                ))}
+              </ul>
+            ) : supabaseOverview && supabaseOverview.recentModels.length > 0 ? (
+              <ul className="space-y-3">
+                {supabaseOverview.recentModels.map((m) => (
+                  <li
+                    key={m.id}
+                    className="flex items-center justify-between border-b border-border pb-3 last:border-0 last:pb-0 gap-3"
+                  >
+                    <div className="min-w-0">
+                      <p className="font-medium text-foreground truncate">{m.name}</p>
+                      <p className="text-xs text-muted-foreground truncate">v{m.version} · Supabase</p>
+                    </div>
+                    <SourceBadge status={m.status} />
                   </li>
                 ))}
               </ul>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Bot, Cpu, Loader2, Send, User } from 'lucide-react';
 import { ApiError, apiFetch } from '../lib/api';
+import { fetchModelsFromSupabase } from '../lib/supabaseFallback';
 import { formatNum, toFiniteNumber } from '../lib/format';
 import SourceBadge from '../components/common/SourceBadge';
 import type { TargetLookupResponse } from '../types/api';
@@ -101,9 +102,15 @@ const AIAssistant = () => {
         setModels(res.data || []);
         setModelsError('');
       })
-      .catch((err) => {
+      .catch(async (err) => {
         if (err instanceof DOMException && err.name === 'AbortError') return;
-        setModelsError(err instanceof Error ? err.message : 'Unable to load model registry.');
+        const sbModels = await fetchModelsFromSupabase();
+        if (sbModels?.length) {
+          setModels(sbModels);
+          setModelsError('');
+        } else {
+          setModelsError(err instanceof Error ? err.message : 'Unable to load model registry.');
+        }
       });
     return () => controller.abort();
   }, []);
@@ -215,8 +222,8 @@ const AIAssistant = () => {
               <Bot className="h-6 w-6" />
             </div>
             <div>
-              <h1 className="font-semibold text-foreground">COSMOS AI &amp; Model Registry</h1>
-              <p className="text-xs text-muted-foreground">Live catalog lookup &amp; honest ML training status</p>
+              <h1 className="font-semibold text-foreground">COSMOS AI</h1>
+              <p className="text-xs text-muted-foreground">Exoplanet lookup and ML models</p>
             </div>
           </div>
           <div role="tablist" aria-label="AI workspace sections" className="flex rounded-lg border border-border bg-background p-0.5 text-xs">
@@ -245,7 +252,7 @@ const AIAssistant = () => {
         {activeTab === 'models' ? (
           <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
             <p className="text-xs text-muted-foreground">
-              Only <strong>approved</strong> and <strong>validated</strong> baseline models serve live scoring. Deep learning architectures remain marked <strong>research</strong> until trained on labeled FITS/spectral datasets.
+              Approved and validated models run live predictions. Research models stay inactive until trained on labeled light curves.
             </p>
 
             {/* Interactive Prediction Panel */}
@@ -411,7 +418,7 @@ const AIAssistant = () => {
             </button>
           </form>
           <p className="text-center text-[11px] text-muted-foreground">
-            Catalog lookup mode — queries live NASA Exoplanet Archive records rather than a generative LLM.
+            Catalog lookup queries live NASA Exoplanet Archive records.
           </p>
         </div>
         </>
